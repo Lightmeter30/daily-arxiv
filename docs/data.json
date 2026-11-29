@@ -572,6 +572,245 @@
     "conclusion": "结果表明，显式对齐INR的从粗到细训练过程可有效改善优化与重建质量，尤其利于高频细节；该秩调度思路对INR及NeRF优化具有潜在影响。"
   },
   {
+    "id": "https://arxiv.org/abs/2611.34549",
+    "title": "CADENCE: Sensor-GroundedWorld-Consistent Gaussian SLAM for Collaborative Mobile Reconstruction",
+    "authors": [
+      "Karim, Reshad Ul",
+      "Samin, Abrar",
+      "Rony, Md Rashad Al Hasan"
+    ],
+    "abstract": "Collaborative reconstruction with consumer phones promises faster and more complete indoor maps. However, heterogeneous devices introduce degraded observations and unreliable cross-device associations, so a single poor contributor or incorrect match can corrupt the shared Gaussian map. To address this, we propose \\textbf{CADENCE}, a collaborative Gaussian simultaneous localization and mapping (SLAM) system that separates finding cross-device matches from deciding whether and how peer observations update the map. To find matches, a sensor-grounded regional memory summarizes committed observations and ranks candidate peer regions using appearance, relative pose, gravity, barometric altitude, and observation quality. Deterministic geometric verification and optional physical checks then decide which of the proposed matches are accepted. Once a match is accepted, separate cue-based confidences control how its observations contribute to pose constraints, geometry, appearance, and memory. As a result, useful depth can still contribute even when color is unreliable. Throughout this process, local tracking remains isolated from mapping, verification, and networking. We evaluate CADENCE on eight Matterport3D houses that were not used to train the memory. On these houses, regional memory achieves an area under the receiver operating characteristic curve (AUROC) of $0.95$ to $0.97$ and thus outperforms appearance retrieval, while verification keeps false-link rates below $0.5\\,\\%$. Furthermore, soft confidence weighting reduces the mean receiver peak signal-to-noise ratio (PSNR) loss from $2.66$ to $1.05$\\,dB across eight degradations while retaining useful peer depth. Finally, using inertial and platform motion, CADENCE tracks all twelve held-out iPhone scans with a mean absolute trajectory error of $6.98$\\,cm, and its refined maps achieve better average rendering quality than the baselines.",
+    "link": "https://arxiv.org/abs/2611.34549",
+    "published": "2026-11-25",
+    "category": "cs.CV",
+    "tags": [
+      "Collaborative SLAM",
+      "Gaussian Splatting",
+      "Indoor Reconstruction",
+      "Sensor Fusion"
+    ],
+    "tldr": "CADENCE 将跨设备匹配与地图更新解耦，用传感器区域记忆和置信度加权提升协作高斯 SLAM 鲁棒性。",
+    "motivation": "消费者手机协作重建可加速并补全室内地图，但异构设备导致观测退化与跨设备关联不可靠，单个差贡献者或错误匹配会污染共享高斯地图。",
+    "method": "提出 CADENCE，将寻找跨设备匹配与决定对等观测是否及如何更新地图分离；传感器锚定区域记忆利用外观、相对位姿、重力、气压高度和观测质量排序候选区域，确定性几何验证与可选物理检查过滤匹配，匹配后按线索置信度分别控制位姿约束、几何、外观和记忆贡献，并保持局部跟踪与建图、验证、联网隔离。",
+    "result": "在未参与记忆训练的八个 Matterport3D 房屋上，区域记忆 AUROC 达 0.95 至 0.97 并优于外观检索，验证将误链接率控制在 0.5% 以下；软置信度加权在八种退化下把平均 PSNR 损失从 2.66 dB 降至 1.05 dB 并保留有用对等深度；使用惯性与平台运动，CADENCE 在十二个留出 iPhone 扫描上平均绝对轨迹误差为 6.98 cm，精化地图平均渲染质量优于基线。",
+    "conclusion": "CADENCE 通过匹配发现与更新决策解耦及多线索置信度加权，提升了异构设备协作高斯 SLAM 的可靠性和地图质量，适用于消费级手机室内协作重建。"
+  },
+  {
+    "id": "https://arxiv.org/abs/2611.34478",
+    "title": "Feed-Forward Adaptive Gaussian Splatting for Interactive Medical Volume Rendering",
+    "authors": [
+      "Gao, Zhongpai",
+      "Planche, Benjamin",
+      "Zheng, Meng",
+      "Choudhuri, Anwesa",
+      "Zhou, Chaoyi",
+      "Chen, Terrence",
+      "Wu, Ziyan"
+    ],
+    "abstract": "Path-traced rendering shows CT and MR volumes with realistic lighting, but it restarts after every change of view, clipping plane or transfer function (TF), the map from voxel intensity to colour and opacity, which limits the frame rate. Feed-forward Gaussian splatting models such as RenderFM predict the Gaussians directly from the volume instead of fitting them to each scan, and are fast. RenderFM, however, handles only CT, runs its network again after every TF edit, has no clipping operator, and places its Gaussians on a uniform 3-mm grid that blurs organ boundaries and cut faces. We present RenderFM-Next, a feed-forward model that addresses these limits. One network handles both CT and MR. Its Gaussians are predicted once per volume: a new TF needs no pass of this network, and a clipping plane cuts them exactly, using operators from prior work. The model predicts coarse 3-mm Gaussians for the whole volume and refines them to 1.5 mm only where refinement improves the image. A small score head ranks the coarse Gaussians by how much refining them would reduce the rendering error; at render time the user chooses how many are refined, and those next to a clipping plane are always refined, which sharpens cut faces. We build a benchmark of about 2,000 CT and MR scans with path-traced references under clinical presets, TF edits and clipping. Our RenderFM-Next improves over RenderFM retrained on this benchmark by 2.8 dB on CT and 2.4 dB on MR and renders a 1600x1600 view in 4-6 ms. Refinement adds 0.30 / 0.69 dB over the same model trained without it (0.51 / 1.17 dB on cut faces), and refining a learned 10% of the coarse Gaussians matches a random 50% with 2.4x fewer Gaussians. Project page: this https URL",
+    "link": "https://arxiv.org/abs/2611.34478",
+    "published": "2026-11-25",
+    "category": "cs.CV",
+    "tags": [
+      "Gaussian Splatting",
+      "Volume Rendering",
+      "Medical Imaging",
+      "Feed-Forward Network",
+      "Real-Time Rendering"
+    ],
+    "tldr": "RenderFM-Next 用单网络统一 CT/MR 前馈高斯泼溅，TF 编辑与裁剪无需重跑网络，1600×1600 视图仅 4-6 ms。",
+    "motivation": "路径追踪体渲染虽能呈现真实光照，但每次改变视角、裁剪面或传递函数（TF）都需重新计算，帧率受限；现有前馈模型 RenderFM 仅支持 CT、每次 TF 编辑都要重跑网络、缺乏裁剪算子，且高斯固定在 3 mm 均匀网格上，导致器官边界与切面模糊。",
+    "method": "提出 RenderFM-Next：单一网络同时处理 CT 与 MR，每个体数据只预测一次高斯，TF 修改无需再前向；先以 3 mm 粗高斯覆盖全体数据，再由小型 score head 按“细化可降低渲染误差”的程度排序，仅在能提升图像处细化至 1.5 mm，渲染时用户可自选细化数量，裁剪面附近的高斯强制细化，裁剪则复用已有算子精确切割。同时构建约 2000 例 CT/MR 扫描、含临床预设下路径追踪参考的基准。",
+    "result": "在该基准上相比重训的 RenderFM，CT 提升 2.8 dB、MR 提升 2.4 dB，1600×1600 视图渲染耗时 4-6 ms；细化相较同结构无细化模型提升 0.30/0.69 dB（切面处 0.51/1.17 dB），且细化学习选出的 10% 粗高斯即可匹敌随机 50% 的细化效果，高斯数量减少 2.4 倍。",
+    "conclusion": "RenderFM-Next 实现了 TF 与裁剪面可实时编辑的高质量交互式医学体渲染，并通过自适应细化在精度与效率间取得更优平衡；其跨模态统一建模、免重跑网络的设计与配套基准有望推动医学体渲染与前馈高斯泼溅的后续研究。"
+  },
+  {
+    "id": "https://arxiv.org/abs/2611.34252",
+    "title": "Detector Operating Behavior Inference via Data-Space Sampling",
+    "authors": [
+      "Becker, Stefan",
+      "Weiss, Simon",
+      "Hübner, Wolfgang"
+    ],
+    "abstract": "A detector scores candidate detections, but the recall and false alarms at a given confidence threshold depend on the input distribution. We introduce Detector Operating Behavior Inference (DOBI), a second-level inference task: estimating a fixed detector's threshold-dependent, distribution-level operating response from the internal evidence of a single unlabeled image. DOBI treats the detector's threshold response, i.e. recall, false positives, and precision across thresholds, as a latent behavioral state under the current data condition. Controlled data-space sampling probes this state space offline, and a lightweight monitor learns the inverse map from one image to this state, whose single functional output supports multiple operating policies. In a controlled proof of concept with a fixed YOLOv10-Nano person detector and COCO-derived degradations, predicted PR behavior reduces mean absolute deviation from 0.128 for an image-independent mean-behavior prior to 0.054, and predicted functional distances track empirical regime distances (Spearman 0.96). From one unlabeled image, the inferred behavior selects operating points as well as a non-deployable lookup that knows the true regime (macro-regime $F_1$ 0.6604 for both, versus 0.6407 under pristine calibration; oracle 0.6620). On this discrete benchmark, regime-supervised curve lookups are strong controls. Pre-specified continuous and compositional probing shows where functional inference matters: on unseen combinations, the functional decoder has a lower mean curve error than a template lookup, increasingly with distance from the training conditions, whereas the lookup is more accurate for interpolation. These results establish the feasibility of single-image inference of distribution-level detector behavior over the probed conditions. Source code is available at this https URL",
+    "link": "https://arxiv.org/abs/2611.34252",
+    "published": "2026-11-25",
+    "category": "cs.CV",
+    "tags": [
+      "Object Detection",
+      "Performance Prediction",
+      "Distribution Shift",
+      "Data-Space Sampling",
+      "YOLOv10"
+    ],
+    "tldr": "DOBI 从单张无标签图像推断固定检测器在不同阈值下的分布级工作行为。",
+    "motivation": "检测器在给定置信度阈值下的召回率和误报率依赖输入分布，现有方法难以仅凭单张未标注图像估计其阈值相关性能。DOBI 旨在从图像内部证据推断检测器在当前数据条件下的分布级工作响应。",
+    "method": "将检测器跨阈值的 recall、false positive 和 precision 响应视为潜在行为状态，通过受控数据空间采样离线探测该状态空间，并训练轻量 monitor 学习从单张图像到行为状态的逆映射；单一功能输出可支持多种运行策略。",
+    "result": "在固定 YOLOv10-Nano 行人检测器和 COCO 衍生退化上，预测 PR 行为将平均绝对偏差从 0.128 降至 0.054，预测功能距离与经验 regime 距离的 Spearman 相关系数为 0.96。单张无标签图像推断的运行点选择达到与已知真实 regime 的不可部署查表相当的效果（macro-regime F1 均为 0.6604，pristine calibration 为 0.6407，oracle 为 0.6620）；在未见组合上，功能解码器的平均曲线误差低于模板查表，且随离训练条件距离增加而更明显。",
+    "conclusion": "结果证明在探测条件下从单张图像推断分布级检测器行为是可行的，为运行时策略选择提供了新途径。在离散基准上 regime-supervised 曲线查表仍是强基线，而连续与组合探测揭示了功能推断在分布外组合上的价值。"
+  },
+  {
+    "id": "https://arxiv.org/abs/2611.34155",
+    "title": "OceanFix: Reference-Guided Diffusion for Sparse-View Underwater 3D Reconstruction",
+    "authors": [
+      "Li, Gen",
+      "Chen, Maoxin",
+      "Xiao, Yao",
+      "Li, Xinyang",
+      "Pan, Yu"
+    ],
+    "abstract": "Recent advances in Gaussian splatting have enabled efficient underwater reconstruction, but sparse observations, light attenuation, and backscatter still leave scene regions underconstrained and cause novel-view artifacts. We present OceanFix, a reference-guided framework for sparse-view underwater 3D reconstruction that combines diffusion-based view repair with Gaussian scene refinement. Our repair model follows a two-stage training strategy that separates underwater appearance adaptation from geometric refinement. The first stage learns underwater appearance from reference observations and estimated medium features. The second uses camera poses and reference depth to align reference features, with relative-depth supervision guiding structural repair without requiring target-view depth at inference. We further propose medium-aware distillation that transfers repaired views into the 3D scene according to geometric repair demand and channel-specific optical observability. Through iterative rendering, repair, and distillation, OceanFix refines underconstrained regions while retaining supervision from the observed views. Experiments on underwater datasets demonstrate that OceanFix improves rendering quality in sparse-view 3D reconstruction, reducing visible artifacts and recovering finer scene details.",
+    "link": "https://arxiv.org/abs/2611.34155",
+    "published": "2026-11-25",
+    "category": "cs.CV",
+    "tags": [
+      "Underwater 3D Reconstruction",
+      "Gaussian Splatting",
+      "Diffusion Models",
+      "Sparse-View",
+      "Novel View Synthesis"
+    ],
+    "tldr": "OceanFix 结合参考引导扩散修复与高斯场景精炼，提升稀疏视角水下三维重建质量。",
+    "motivation": "稀疏观测、光衰减与后向散射使水下场景区域约束不足，基于高斯泼溅的重建在新视角下仍出现伪影。研究旨在利用参考观测修复欠约束区域并提升稀疏视角水下重建质量。",
+    "method": "OceanFix 将扩散视图修复与高斯场景精炼结合，修复模型采用两阶段训练：先基于参考观测和估计介质特征学习水下外观，再利用相机位姿与参考深度对齐参考特征，并以相对深度监督指导结构修复，推理时无需目标视图深度。进一步提出介质感知蒸馏，依据几何修复需求和通道特定光学可观测性将修复视图迁移至3D场景，通过迭代渲染、修复与蒸馏精炼欠约束区域。",
+    "result": "在水下数据集上的实验表明，OceanFix 提升了稀疏视角3D重建的渲染质量，减少了可见伪影并恢复了更精细的场景细节；摘要未提供具体定量指标。",
+    "conclusion": "OceanFix 通过参考引导扩散修复和介质感知蒸馏，有效缓解了稀疏水下重建的欠约束问题，并保留观测视图的监督。该框架为扩散先验与高斯场景优化结合的水下三维重建提供了新思路，有望提升新视角合成的鲁棒性与细节表现。"
+  },
+  {
+    "id": "https://arxiv.org/abs/2611.33964",
+    "title": "Embodied-VGGT: Preserving Reliable Local Geometry for Long-Sequence Reconstruction",
+    "authors": [
+      "Han, Yiheng",
+      "Chen, Ziang",
+      "Fu, Zhuyong",
+      "Yin, Yiqing",
+      "Ma, Nan"
+    ],
+    "abstract": "Long sequence reconstruction must correct accumulated drift while preserving locally consistent geometry. In robotics and autonomous driving, embodied acquisition provides recurring platform- environment geometry and repeated observations of scene structure and platform motion. We present Embodied-VGGT, which exploits these cues to establish reliable local relationships and selectively preserve them during global refinement. Memory-Augmented Grounded Chunks (MAGC) builds on Scal3R's global context memory and uses relative scale references derived from predicted ground geometry to regularize test-time memory updates, encouraging cross-chunk consistency while limiting changes to reliable local geometry. Superpoint Alignment (SA) and Cross-Loop Optimization (CL) jointly address the robust establishment and preservation of geometric relationships. SA balances ground and non-ground evidence across spatial regions to estimate inter-chunk translation. CL uses geometric and motion consistency across interleaved windows to select coherent chunk groups, each receiving a shared Sim(3) correction that preserves its internal relative transformations during global optimization. Experiments on five public driving benchmarks demonstrate consistent and substantial improvements in long sequence reconstruction. On KITTI Odometry, Embodied-VGGT achieves a mean absolute trajectory error of 7.30 m and a Chamfer distance of 2.67 m, reducing these errors by 46.8% and 23.3% compared with the state-of-the-art baseline under same evaluation protocol. To facilitate reproducibility, we released our code: this https URL .",
+    "link": "https://arxiv.org/abs/2611.33964",
+    "published": "2026-11-25",
+    "category": "cs.CV",
+    "tags": [
+      "Long-Sequence Reconstruction",
+      "SLAM",
+      "Autonomous Driving",
+      "Geometry Consistency",
+      "Sim(3) Optimization"
+    ],
+    "tldr": "Embodied-VGGT利用地面尺度与跨块一致性约束，在校正长序列漂移时保留可靠局部几何。",
+    "motivation": "长序列重建需在纠正累积漂移的同时保持局部几何一致，否则全局优化易破坏机器人或自动驾驶中由重复观测获得的可靠平台—环境几何线索。",
+    "method": "提出Embodied-VGGT：MAGC基于Scal3R全局上下文记忆，用预测地面几何的相对尺度参考正则化测试时记忆更新；SA平衡地面与非地面证据估计跨块平移；CL依据交错窗口的几何与运动一致性选择连贯块组，并以共享Sim(3)校正保留组内相对变换。",
+    "result": "在五个公开驾驶基准上取得一致且显著提升；KITTI Odometry上平均绝对轨迹误差7.30 m、Chamfer距离2.67 m，在相同评测协议下较最强基线分别降低46.8%和23.3%。",
+    "conclusion": "该方法表明利用具身采集中的地面几何与重复运动线索可提升长序列重建的鲁棒性与精度，并提供可复现代码；对机器人与自动驾驶的长期定位建图具有潜在应用价值。"
+  },
+  {
+    "id": "https://arxiv.org/abs/2611.33920",
+    "title": "UPP-Gauss: Ultrasound Propagation Physics-informed Gaussian Splatting for B-mode Novel-View Synthesis",
+    "authors": [
+      "Jung, Guil",
+      "Oh, Seok-Hwan",
+      "Kim, Myeong-Gee",
+      "Kim, Young-Min",
+      "Lee, Hyeon-Jik",
+      "Kim, Sang-Yun",
+      "Kwon, Hyeok-Jun",
+      "Kwon, Hyuk-Sool",
+      "Bae, Hyeon-Min"
+    ],
+    "abstract": "Accurate novel-view synthesis of B-mode ultrasound images requires modeling acoustic propagation through tissue and the resulting appearance variations across probe poses. We propose Ultrasound Propagation Physics-informed Gaussian Splatting (UPP-Gauss), which integrates these acoustic interactions into an explicit Gaussian representation. UPP-Gauss constructs acoustic maps by sampling three 3D Gaussian fields using the probe pose and acoustic beam propagation direction, then combines these maps according to ultrasound propagation to synthesize B-mode images. Across three acoustically diverse datasets, UPP-Gauss achieves the best reconstruction quality with efficient rendering, improving PSNR over the best baseline on each dataset by 1.43 dB on average. These results demonstrate accurate and efficient B-mode novel-view synthesis through explicit Gaussian modeling of ultrasound propagation.",
+    "link": "https://arxiv.org/abs/2611.33920",
+    "published": "2026-11-25",
+    "category": "cs.CV",
+    "tags": [
+      "Ultrasound Imaging",
+      "Gaussian Splatting",
+      "Novel View Synthesis",
+      "Physics-informed Modeling",
+      "B-mode Ultrasound"
+    ],
+    "tldr": "UPP-Gauss将超声传播物理先验融入显式高斯表示，实现高效准确的B-mode新视角合成。",
+    "motivation": "B-mode超声新视角合成需要准确建模声波在组织中的传播以及不同探头位姿下的外观变化，现有方法难以同时兼顾物理准确性与渲染效率。",
+    "method": "UPP-Gauss将声学交互集成到显式高斯表示中：利用探头位姿和声束传播方向采样三个3D高斯场构建声学图，再按超声传播规律组合这些图以合成B-mode图像。",
+    "result": "在三个声学特性不同的数据集上，UPP-Gauss取得最佳重建质量并保持高效渲染，相较各数据集最佳基线PSNR平均提升1.43 dB。",
+    "conclusion": "结果表明，通过对超声传播进行显式高斯建模，可实现准确且高效的B-mode新视角合成，为超声成像的可视化与重建提供了新思路。"
+  },
+  {
+    "id": "https://arxiv.org/abs/2611.33824",
+    "title": "Revisiting Monocular In-Hand Object Scanning: Dataset, Pose Estimation, and Surface Reconstruction",
+    "authors": [
+      "Wu, Di",
+      "Kim, Jeeeun",
+      "Kong, Shu"
+    ],
+    "abstract": "In-Hand Object Scanning (IHOS) from monocular video captured by a commodity smartphone holds immense potential to democratize 3D digitization for non-expert users, facilitating applications in digital archiving, augmented reality, and custom fabrication. Yet, IHOS remains largely understudied due to a lack of realistic datasets and systematic benchmarks. To bridge this gap, we introduce ToysRUs, a high-quality dataset featuring diverse figurines captured by 4K Ultra High-Definition (UHD) monocular videos. Studying IHOS from first principles, we examine structure-from-motion (SfM) for camera pose estimation, which is key to IHOS. We identify two key challenges: small baselines between consecutive frames, and sparse feature matches across large-view, long-range frames, further exacerbated by dynamic hand occlusions. Guided by these insights, we propose performing SfM on video sub-sequences sampled at sufficient angular intervals, and iteratively stitches the corresponding sub-trajectories into a unified global trajectory. Furthermore, for high-fidelity surface reconstruction, we introduce occlusion-aware 2D Gaussian Splatting, which incorporates opacity rendering and omits the opacity loss on hand regions. Quantitative and qualitative evaluations demonstrate that our framework significantly outperforms existing approaches, including neural implicit representations and 3D foundation models, in both geometric accuracy and photometric fidelity.",
+    "link": "https://arxiv.org/abs/2611.33824",
+    "published": "2026-11-25",
+    "category": "cs.CV",
+    "tags": [
+      "In-Hand Object Scanning",
+      "Dataset",
+      "Pose Estimation",
+      "Gaussian Splatting",
+      "Surface Reconstruction"
+    ],
+    "tldr": "提出ToysRUs数据集、子序列SfM和遮挡感知2DGS，提升单目手持物体扫描位姿与重建质量。",
+    "motivation": "单目手持物体扫描（IHOS）有望让非专家用普通智能手机实现3D数字化，但缺乏真实数据集和系统基准，相关研究不足。论文构建ToysRUs数据集，并系统分析IHOS中相机位姿估计的关键挑战：连续帧基线小、大视角长程帧间特征匹配稀疏，以及动态手部遮挡加剧问题。",
+    "method": "提出按足够角度间隔采样子视频序列进行SfM，并迭代拼接各子轨迹为统一全局轨迹，以缓解小基线与稀疏匹配问题。表面重建采用遮挡感知2D Gaussian Splatting，引入不透明度渲染并在手部区域省略不透明度损失，以提升高保真重建。",
+    "result": "定量与定性评估表明，该框架在几何精度和光度保真度上显著优于现有方法，包括神经隐式表示和3D基础模型；摘要未提供具体数值指标。",
+    "conclusion": "论文贡献了高质量单目IHOS数据集、针对位姿估计的子序列SfM拼接策略以及遮挡感知2D Gaussian Splatting重建方法，为单目手持物体扫描建立了系统基准，并推动普通用户3D数字化应用。 "
+  },
+  {
+    "id": "https://arxiv.org/abs/2611.33796",
+    "title": "SprintGS: Eliminating Redundancy for Fast 3D Gaussian Splatting Training",
+    "authors": [
+      "Watanabe, Ryosuke",
+      "Konno, Tomoaki"
+    ],
+    "abstract": "3D Gaussian Splatting (3DGS) renders photorealistic novel views in real time, but its per-scene training (optimization) remains slow. Recent fast training methods such as FastGS shorten training to a few minutes by reducing the number of Gaussians. Profiling FastGS, we find two costs that remain even in its compact model. First, rasterization is still the largest cost, and redundant work remains in it. Second, the loss computation does not shrink with the number of Gaussians, so its share of the training time grows as the model becomes compact. We present SprintGS, a training framework built on FastGS that keeps the model compact and reduces both costs. For rasterization, scheduled tile culling limits each Gaussian to the tiles where it matters, using a coarse footprint that is annealed to the exact one before training ends; convergence-aware pruning removes converged, nearly transparent Gaussians; and a shuffle-efficient backward pass reduces the data exchanged between GPU threads. For the loss, a fused loss computes the loss and its image gradient in the forward pass without a loss map, removing most of its cost. SprintGS trains 2.15x faster than FastGS at comparable quality, and 1.81x faster in its high-quality setting. It also accelerates other fast training methods and dynamic, sparse-view, and surface reconstruction.",
+    "link": "https://arxiv.org/abs/2611.33796",
+    "published": "2026-11-25",
+    "category": "cs.CV",
+    "tags": [
+      "3D Gaussian Splatting",
+      "Fast Training",
+      "Rasterization",
+      "Loss Fusion",
+      "Novel View Synthesis"
+    ],
+    "tldr": "SprintGS通过消除光栅化与损失计算冗余，使3DGS训练较FastGS提速2.15倍且质量相当。",
+    "motivation": "3DGS虽可实时渲染高质量新视角，但逐场景优化训练仍慢；FastGS等通过减少高斯数量缩短训练，但紧凑模型下光栅化仍是最大开销且存在冗余，损失计算不随高斯数减少，占比反而上升。",
+    "method": "在FastGS基础上保持紧凑模型：调度式tile裁剪用粗粒度足迹限制高斯参与tile并退火至精确足迹；收敛感知剪枝移除已收敛且近透明高斯；shuffle高效反向传播减少GPU线程间数据交换；融合损失在前向中直接计算损失与图像梯度，无需loss map。",
+    "result": "与FastGS相比，在质量相当下训练快2.15倍，高质量设置快1.81倍；还能加速其他快速训练方法以及动态、稀疏视角和表面重建任务。",
+    "conclusion": "SprintGS通过针对光栅化和损失计算消除冗余，显著缩短3DGS训练时间并保持质量，具有向多种快速训练与重建场景推广的潜力。"
+  },
+  {
+    "id": "https://arxiv.org/abs/2611.33698",
+    "title": "Efficient Scene-Distribution-Aware Second-Order Optimization for 3D Gaussian Splatting",
+    "authors": [
+      "Son, Hyunseung",
+      "Choi, Young Sun",
+      "Yun, Youngsik",
+      "Hong, Kibeom",
+      "Uh, Youngjung"
+    ],
+    "abstract": "3D Gaussian Splatting (3DGS) optimization updates the Gaussian parameters one training view at a time, tens of thousands of times. Unlike such single-view updates, multi-view batches reduce dependence on individual training views, and second-order optimization reduces the number of updates with larger, structured parameter changes. Because fewer updates leave fewer chances to correct a change that fits only the views used in one update, scene coverage becomes more important for each second-order update. Multi-view second-order updates, however, are expensive. Pixel sampling reduces this cost, but two issues remain. First, selecting views without considering overlap leaves some views redundant. To address this, we propose a view selection strategy that reduces this redundancy. Second, existing work processes the sampled pixels of each view in a separate pass and recomputes alpha compositing for these pixels from scratch. We introduce two implementation strategies that reduce both overheads by processing the sampled pixels of multiple views in joint passes and reusing the transmittance and accumulated color cached during rendering. On three datasets, our method reaches higher PSNR than the sampled second-order baseline in less than half its optimization time, with competitive SSIM and LPIPS.",
+    "link": "https://arxiv.org/abs/2611.33698",
+    "published": "2026-11-25",
+    "category": "cs.CV",
+    "tags": [
+      "3D Gaussian Splatting",
+      "Second-Order Optimization",
+      "View Selection",
+      "Pixel Sampling",
+      "Novel View Synthesis"
+    ],
+    "tldr": "面向3DGS提出场景分布感知的高效二阶优化，通过视图选择与多视图联合像素处理降低开销并提升PSNR。",
+    "motivation": "3DGS通常逐训练视图更新数万次，而多视图批处理结合二阶优化可用更大结构化参数更新减少迭代次数；但更新次数减少会降低纠错机会，使每次二阶更新更依赖场景覆盖。多视图二阶更新成本高昂，像素采样虽能降本，却存在视图重叠冗余及逐视图重复计算alpha合成的问题。",
+    "method": "提出考虑视图重叠的视图选择策略以减少冗余视图；并引入两种实现策略，将多个视图的采样像素放在联合通道中处理，同时复用渲染期间缓存的透射率与累积颜色，从而降低多视图二阶优化中的像素采样与alpha合成开销。",
+    "result": "在三个数据集上，该方法PSNR高于采样二阶优化基线，优化时间不到其一半，同时SSIM和LPIPS具有竞争力。",
+    "conclusion": "该工作通过场景分布感知的视图选择与多视图联合像素处理，实现了更高效的3DGS二阶优化，在显著缩短优化时间的同时提升重建质量，为3DGS训练加速提供了有效路径。"
+  },
+  {
     "id": "http://arxiv.org/abs/2611.33157v1",
     "title": "PointX: Multi-View Consistent Intrinsics by Querying Surface Points",
     "authors": [
@@ -1269,6 +1508,30 @@
     "method": "冻结强预训练2D编码器，随机初始化并预训练附加多视图Transformer；采用无标注掩码自蒸馏：学生基于完整锚视图和强掩码其余视图预测被掩码位置目标，EMA教师基于未掩码输入提供目标。",
     "result": "在至多1B参数规模上，相同数据、架构和优化更新次数下，预训练+微调优于单阶段监督VGGT-Ω，并超过E-RayZer、CroCo、MuM和Muskie；加入额外无标注视频预训练进一步提升泛化与下游迁移。",
     "conclusion": "结果表明可复用强2D图像表示，并从无标注多视图数据中学习跨视图交互，无需几何标注；该分工为可扩展3D预训练提供有效路径，并具下游迁移潜力。"
+  },
+  {
+    "id": "https://arxiv.org/abs/2611.33374",
+    "title": "VersionGS: Compact and Motion-Robust Dynamic Gaussian Splatting via Versioned Gaussians",
+    "authors": [
+      "Wei, Shihang",
+      "Zhang, Yichi",
+      "Zhu, Fengqing"
+    ],
+    "abstract": "Recent dynamic Gaussian splatting methods encode temporal change, either as smooth functions of time or as constrained updates between frames. We observe that their reconstruction quality degrades significantly under fast motion. In challenging dance sequences, their PSNR drops by 1.1-4.0 dB on high-motion frames compared to low-motion frames. To overcome this limitation, we propose VersionGS, a method that directly encodes per-frame Gaussian states and uses motion estimation only to guide reconstruction. Within each group of frames, unchanged Gaussians keep their current versions in a shared dictionary, while modified Gaussians are appended as new versions. To maximize version reuse, we introduce selective sequential construction, which refines the Gaussians selected by optical flow, photograph differences or rendering errors and leaves the others unchanged. The dictionary is then pruned, fine-tuned with simulated quantization and encoded as images. Adjusting the pruning ratio trades off storage and quality without rebuilding the dictionary. On the fast dance sequences of DanceNet3D, VersionGS improves foreground PSNR by 2.7 dB over the best baseline, and its PSNR decreases by less than 0.3 dB on the highest-motion frames. On N3DV and Technicolor, it requires 6.0x and 5.7x less storage than TAD-GS, the strongest baseline overall, while achieving even higher PSNR. Finally, playback is fast and requires no motion model or neural network, only a 3DGS rasterizer.",
+    "link": "https://arxiv.org/abs/2611.33374",
+    "published": "2026-11-24",
+    "category": "cs.CV",
+    "tags": [
+      "Dynamic Gaussian Splatting",
+      "Motion Robustness",
+      "Compact Representation",
+      "Novel View Synthesis"
+    ],
+    "tldr": "VersionGS用版本化高斯字典直接编码逐帧状态，实现紧凑且抗快速运动的动态高斯重建。",
+    "motivation": "现有动态高斯泼溅方法将时间变化建模为平滑时间函数或帧间约束更新，在快速运动下重建质量显著下降；在挑战性舞蹈序列中，高运动帧PSNR比低运动帧低1.1-4.0 dB。本文旨在解决快速运动导致的动态重建退化问题。",
+    "method": "VersionGS直接编码每帧高斯状态，仅用运动估计引导重建；在帧组内，未变化高斯在共享字典中保留当前版本，变化高斯追加为新版本。方法引入选择性顺序构建，仅细化由光流、光度差异或渲染误差选中的高斯，其余保持不变；随后对字典剪枝、模拟量化微调并编码为图像，且调整剪枝率可在不重建字典的情况下权衡存储与质量。",
+    "result": "在DanceNet3D快速舞蹈序列上，VersionGS的前景PSNR比最佳基线高2.7 dB，最高运动帧PSNR下降小于0.3 dB；在N3DV和Technicolor上，相比最强基线TAD-GS分别减少6.0倍和5.7倍存储，同时取得更高PSNR。播放快速且无需运动模型或神经网络，仅需3DGS光栅化器。",
+    "conclusion": "VersionGS通过版本化高斯字典与选择性顺序构建，实现了对快速运动鲁棒且存储紧凑的动态高斯泼溅，并支持高效播放。其剪枝率可调特性提供了存储与质量的灵活权衡，对动态场景重建与实时渲染具有潜在影响。"
   },
   {
     "id": "http://arxiv.org/abs/2611.31079v1",
@@ -2139,243 +2402,5 @@
     "method": "ArborNet 将每棵树表示为 TreeQSM 圆柱图，编码圆柱几何、枝级、父子拓扑和树枝身份，并用多关系图编码器在父、子及枝内连接间传播信息。锚点条件解码器通过末端枝延续和新枝生成补全缺失圆柱，训练时联合几何、存在性、树枝、半径、轴平滑和材积损失，推理时按预测的逐级缺失材积预算筛选生成圆柱。",
     "result": "在 DART 模拟 TLS 树和香港城市 TLS 树上，以单站 QSM 为部分输入、多站 QSM 为参考，ArborNet 在预算约束推理下取得平均总材积相对误差 0.081% 和平均逐级材积误差 0.676%，并较所评估的 point-cloud completion 基线降低骨架几何误差。消融表明联合材积监督对体积控制尤为重要；上述误差衡量的是与参考 QSM 的一致性，而非对破坏性实测木质材积的精度。",
     "conclusion": "结果表明，QSM 域补全能够在约束几何和材积的同时恢复显式木质结构，为不完整 TLS 树木 QSM 补全提供了有效途径。其贡献在于将补全目标从单纯点云几何扩展到拓扑、半径和材积一致的结构补全，并需注意结果依赖参考 QSM 而非破坏性实测材积。"
-  },
-  {
-    "id": "http://arxiv.org/abs/2611.29026v1",
-    "title": "RAGA: Refreshable Animatable Gaussian Avatars from a Single Photo",
-    "authors": [
-      "Sadia Mubashshira",
-      "John Quarles",
-      "Kevin Desai"
-    ],
-    "abstract": "Avatars created from a single photo are fixed once made: regions the photo never showed, such as the back of a garment, are hallucinated and remain that way. We present Refreshable Animatable Gaussian Avatars (RAGA), a full-body Gaussian avatar that is created from a single image in about one second and can be refreshed whenever new images of the same person become available, without retraining or gradient-based optimization. RAGA maps each new observation into canonical UV space, accumulates it as visibility- and angle-weighted running sums, and re-decodes the fused map with the same decoder used for the photo. Although this decoder is trained only on single images, it makes use of the fused evidence. On 163 clips from five datasets, RAGA created from one photo outperforms LHM, LHM++ and IDOL, including on three datasets never used in training. Refreshing from later frames adds 0.49 dB PSNR overall and 0.68 dB on views turned at least 135° from the photo, where SSIM and LPIPS also improve. Given the same 16 images on all clips, LHM++ gains 0.15 dB, against 0.48 dB for RAGA. Creating an avatar takes 1.08 s and animating it 48.1 ms per frame on a laptop RTX 3080 GPU, with body fitting and matting included in creation and pose estimation included in animation. Code will be released on GitHub.",
-    "link": "http://arxiv.org/abs/2611.29026v1",
-    "published": "2026-11-21",
-    "category": "cs.CV",
-    "tags": [
-      "Gaussian Avatars",
-      "Single-Image Reconstruction",
-      "Avatar Animation",
-      "Online Refinement"
-    ],
-    "tldr": "RAGA 从单张照片约 1 秒生成可动画全身 Gaussian 头像，并可在新图像到来时无需重训练地刷新。",
-    "motivation": "单张照片生成的头像在创建后即被固定，照片未展示的区域（如衣服背面）只能被幻觉补全且无法更新。研究目标是让全身 Gaussian 头像在新观测到来时可刷新，且无需重新训练或基于梯度的优化。",
-    "method": "RAGA 将每个新观测映射到规范 UV 空间，以可见性和角度加权的方式累积为运行和，并用与单图生成相同的解码器重新解码融合后的特征图。该解码器虽仅在单张图像上训练，但能利用融合证据实现无需重训练的刷新。",
-    "result": "在五个数据集的 163 个片段上，RAGA 由单张照片创建的头像优于 LHM、LHM++ 和 IDOL，包括三个训练中未使用的数据集。利用后续帧刷新整体提升 0.49 dB PSNR，在相对照片旋转至少 135° 的视角提升 0.68 dB，SSIM 和 LPIPS 也改善；相同 16 张图像下 LHM++ 提升 0.15 dB，而 RAGA 提升 0.48 dB。创建耗时 1.08 秒，在笔记本 RTX 3080 GPU 上动画每帧 48.1 毫秒，创建包含身体拟合与抠图，动画包含姿态估计。",
-    "conclusion": "RAGA 实现了从单张照片快速创建、可动画且可在线刷新的全身 Gaussian 头像，并在新视角质量和效率上取得优势。该方法为单图头像的持续更新提供了无需重训练的实用方案，代码将开源。"
-  },
-  {
-    "id": "http://arxiv.org/abs/2611.28917v1",
-    "title": "Div3DAfford: Diverse 3D affordance grounding",
-    "authors": [
-      "Haomeng Zhang",
-      "Raymond A. Yeh"
-    ],
-    "abstract": "3D affordance grounding aims to localize 3D regions specified by an interaction query. Existing methods predict a single affordance mask, overlooking the inherent diversity of human-object interactions. We introduce diverse 3D affordance grounding, a new task that requires predicting multiple plausible regions for a given object and affordance query. We then propose Div3DAffordNet, a transformer-based set prediction model capable of generating diverse affordance regions. To address the scarcity of diverse 3D affordance data, we develop an automated pipeline leveraging 2D generative models and 3D reconstruction techniques to synthesize 3D affordances, followed by lightweight human verification (reducing the annotation time by 72X), yielding the Div3DAfford benchmark. Extensive experiments show Div3DAffordNet effectively captures multi-mask affordance regions. Our method achieves the SOTA affordance grounding performance in the multi-mask setting, reducing GED-SIM from 0.745 to 0.492, while maintaining competitive single-mask performance on the standard benchmark of 19.0 mIoU.",
-    "link": "http://arxiv.org/abs/2611.28917v1",
-    "published": "2026-11-21",
-    "category": "cs.CV",
-    "tags": [
-      "3D Affordance Grounding",
-      "Set Prediction",
-      "Data Synthesis",
-      "Transformer"
-    ],
-    "tldr": "提出多样3D可供性定位新任务与Div3DAffordNet，并构建合成基准，显著降低多掩码GED-SIM。",
-    "motivation": "现有3D可供性定位方法仅预测单一掩码，忽略了人-物交互固有的多样性。该文提出多样3D可供性定位新任务，要求针对同一物体与交互查询预测多个合理区域，并面临多样3D可供性数据稀缺的问题。",
-    "method": "提出基于Transformer的集合预测模型Div3DAffordNet，可生成多个多样化的可供性区域。构建结合2D生成模型与3D重建的自动化数据合成管线，并辅以轻量人工校验（标注时间减少72倍），形成Div3DAfford基准。",
-    "result": "实验表明Div3DAffordNet能有效捕捉多掩码可供性区域，在多掩码设置下取得SOTA，将GED-SIM从0.745降至0.492；在标准单掩码基准上保持19.0 mIoU的竞争力。",
-    "conclusion": "该文定义了多样3D可供性定位任务，贡献了集合预测模型Div3DAffordNet与Div3DAfford基准，验证了多样性建模的有效性，并为后续多样3D可供性研究提供了数据与方法基础。"
-  },
-  {
-    "id": "http://arxiv.org/abs/2611.28802v1",
-    "title": "Not All Directions Are Flat: Decomposed-Gradient Flatness for Sparse-View 3D Gaussian Splatting",
-    "authors": [
-      "Ungbae Yoon",
-      "Kwanyoung Kim"
-    ],
-    "abstract": "Many applications of novel view synthesis, such as augmented reality and robotics, can afford only a few input views, since dense capture is costly. With such sparse views, however, 3D Gaussian Splatting (3DGS) overfits the training views and degrades at unseen viewpoints. Among the approaches to this problem, flat-minima optimization treats the Gaussians as trainable parameters and steers training toward flat minima, which generalize better, by perturbing the Gaussians with random noise or along the training gradient. However, these perturbations ignore their direction relative to the other training views. Interestingly, we find that the direction of the perturbation determines whether it improves generalization. Specifically, we decompose the gradient of each training view into a component parallel to the average gradient of all views, on which the views agree, and an orthogonal component, on which they disagree. Perturbing along the orthogonal component improves generalization, whereas perturbing along the parallel component does not. We further find that the flatness correction often opposes the reconstruction gradient, shrinking or even reversing the reconstruction step. Based on these findings, we propose DecoFlat, which perturbs each Gaussian along the orthogonal component together with random noise. Furthermore, we introduce a conflict-aware correction, which removes the part of the flatness correction that opposes the reconstruction gradient, and a rescheduling of the spherical-harmonics color, which suppresses the overfitting of view-dependent appearance. Extensive experiments demonstrate that DecoFlat, as a plug-in optimizer, consistently improves vanilla 3DGS and a wide range of sparse-view 3DGS methods.",
-    "link": "http://arxiv.org/abs/2611.28802v1",
-    "published": "2026-11-21",
-    "category": "cs.CV",
-    "tags": [
-      "3D Gaussian Splatting",
-      "Sparse-View",
-      "Flat Minima",
-      "Novel View Synthesis",
-      "Generalization"
-    ],
-    "tldr": "提出DecoFlat，沿正交梯度扰动并抑制冲突校正，提升稀疏视角3DGS泛化。",
-    "motivation": "稀疏视角下3DGS易过拟合训练视角，在新视角上性能下降。现有flat-minima优化通过随机噪声或沿训练梯度扰动来提升泛化，但忽略扰动方向与其他训练视角的关系。",
-    "method": "将每个训练视角的梯度分解为与所有视角平均梯度一致的平行分量和视角间不一致的正交分量，发现仅沿正交分量扰动可提升泛化。DecoFlat沿正交分量加随机噪声扰动每个Gaussian，并引入冲突感知校正去除与重建梯度相反的flatness修正，同时重调度球谐颜色以抑制视角相关外观过拟合。",
-    "result": "摘要未提供具体量化指标；大量实验表明，DecoFlat作为即插即用优化器可稳定提升原始3DGS及多种稀疏视角3DGS方法。",
-    "conclusion": "工作揭示了扰动方向对稀疏视角3DGS泛化的关键作用，并提出方向感知的flatness优化插件DecoFlat，可广泛兼容现有稀疏视角3DGS方法并改善新视角合成泛化。"
-  },
-  {
-    "id": "http://arxiv.org/abs/2611.28793v1",
-    "title": "STAC++: Plug-and-Play Adaptive Spatio-Temporal Aware Cache Compression for Streaming 3D Reconstruction",
-    "authors": [
-      "Boyi Zhu",
-      "Youcheng Cai",
-      "Dong Wang"
-    ],
-    "abstract": "Streaming 3D reconstruction must preserve geometry under limited memory, yet STAC's fixed-resolution spatial key-value (KV) cache grows as scenes expand. We propose STAC++, a plug-and-play, training-free framework that compresses and reuses spatial memory for long-term reconstruction in unbounded scenes. Adaptive Spatial KV Cache (ASKC) organizes KV states into an octree with adaptive resolutions across regions and layers. Response-Aware Cache Compression (RACC) guides KV merging by measuring attention-output changes, balancing storage savings with geometric preservation. Temporal Context Refinement (TCR) reuses cached intermediate features and recomputes only a short backbone suffix to refine historical predictions with later observations. Integrated into four pretrained streaming backbones, STAC++ reduces spatial memory consumption while maintaining competitive reconstruction quality on long sequences and large scenes, with further quality gains from refinement at limited computational overhead. The code will be made publicly available upon acceptance.",
-    "link": "http://arxiv.org/abs/2611.28793v1",
-    "published": "2026-11-21",
-    "category": "cs.CV",
-    "tags": [
-      "3D Reconstruction",
-      "KV Cache Compression",
-      "Streaming Perception",
-      "Octree",
-      "Memory Efficiency"
-    ],
-    "tldr": "STAC++提出免训练即插即用的自适应时空感知KV缓存压缩框架，在有限显存下实现无界场景的长序列流式三维重建。",
-    "motivation": "流式三维重建需在有限内存下保持几何精度，但现有STAC采用固定分辨率的空间KV缓存，随场景扩张而线性增长，难以支撑无界大场景的长序列重建。",
-    "method": "提出即插即用且免训练的STAC++框架：自适应空间KV缓存（ASKC）将KV状态组织为八叉树，并在区域与网络层间自适应分配分辨率；响应感知缓存压缩（RACC）以注意力输出变化量为准则指导KV合并，在存储节省与几何保真间取得平衡；时序上下文精炼（TCR）复用已缓存的中间特征，仅重算骨干网络末端短片段，以较小算力用后续观测修正历史预测。",
-    "result": "将STAC++集成到四个预训练流式重建骨干网络中，在长序列与大场景上显著降低空间内存占用，同时保持有竞争力的重建质量，并可在有限计算开销下通过时序精炼进一步提升质量；摘要未给出具体量化指标。",
-    "conclusion": "STAC++以即插即用、免训练的方式缓解了流式三维重建的内存瓶颈，兼顾存储效率与几何保真，并具备跨骨干网络的通用性与可扩展性，代码将在录用后开源。"
-  },
-  {
-    "id": "http://arxiv.org/abs/2611.28792v1",
-    "title": "ArgsWorld: Unifying 3DGS Scene Reconstruction, Generation and Extrapolation with Autoregressive Diffusion Transformer",
-    "authors": [
-      "Weiming Chen",
-      "Shuaiyan Liu",
-      "Xinyu Shao",
-      "Zhewen Chen",
-      "Tian Guan",
-      "Yonghong He",
-      "Xitong Ling"
-    ],
-    "abstract": "Autoregressive diffusion world models deliver strong video generation performance, yet they typically output only RGB frames rather than explicit 3D Gaussian Splatting (3DGS) scene representations, creating a gap between learned visual world dynamics and usable 3D assets for downstream robotics, simulation and rendering. To bridge this gap, we introduce ArgsWorld, an autoregressive diffusion model that also produces an explicit 3DGS scene. For each generation chunk, the diffusion transformer jointly processes clean historical image latents and noisy latents for new views. It keeps the historical image latents fixed and refreshes the scene features so that the Gaussian representation can be revised as new regions come into view. Our 3D Self-Forcing Distillation trains the model on its own generated histories using a mixture of single-view and multi-view data. Distribution matching supervises direct image latents and latents of Gaussian renderings at both generation and additional cameras. ArgsWorld unifies 3D scene reconstruction from posed images, scene generation from image or text prompts, and scene extrapolation across camera segments with disconnected endpoints. Experimental results demonstrate that ArgsWorld achieves state-of-the-art performance across multiple 3D scene modeling tasks. Project page: https://m4a1tastegood.github.io/ArgsWorld/",
-    "link": "http://arxiv.org/abs/2611.28792v1",
-    "published": "2026-11-21",
-    "category": "cs.CV",
-    "tags": [
-      "3DGS",
-      "Autoregressive Diffusion",
-      "World Model",
-      "Scene Generation",
-      "Novel View Synthesis"
-    ],
-    "tldr": "ArgsWorld用自回归扩散Transformer统一3DGS场景重建、生成与外推。",
-    "motivation": "现有自回归扩散世界模型主要输出RGB视频帧，缺少显式3DGS场景表示，导致学习到的视觉世界动态难以转化为机器人、仿真和渲染可用的3D资产。本文旨在弥合视频世界模型与可用3D场景表示之间的鸿沟。",
-    "method": "提出ArgsWorld，在每个生成块中由扩散Transformer联合处理干净的历史图像latent与新视角的噪声latent，并固定历史图像latent、刷新场景特征以随新区域出现修正高斯表示。采用3D Self-Forcing Distillation在模型自身生成的历史上训练，混合单视图与多视图数据，并对直接图像latent及高斯渲染在生成相机和额外相机上的latent进行分布匹配监督。",
-    "result": "实验表明ArgsWorld在多个3D场景建模任务上取得state-of-the-art性能，并统一了基于位姿图像的3D场景重建、基于图像或文本提示的场景生成，以及跨端点不连续相机段的场景外推。摘要未提供具体量化指标。",
-    "conclusion": "ArgsWorld将自回归扩散世界模型与显式3DGS场景表示结合，使视频世界动态可直接产出可用的3D资产，并统一重建、生成与外推三类任务，有望促进机器人、仿真和渲染等下游应用。项目页面已公开。"
-  },
-  {
-    "id": "http://arxiv.org/abs/2611.28636v1",
-    "title": "SemGuard: Semantics-Decoupled Watermarking for Gaussian Splatting",
-    "authors": [
-      "Yingying Shi",
-      "Zhong Zhou",
-      "Bin Zhou"
-    ],
-    "abstract": "Gaussian Splatting provides an efficient representation for high-fidelity rendering of static and dynamic 3D scenes, motivating the copyright protection of Gaussian assets. In CLIP-guided Gaussian watermarking, a universal message decoder pretrained on textual watermark representations is subsequently applied to visual features containing both watermark information and scene-dependent semantics. However, text-only pretraining does not explicitly account for the semantic interference encountered during watermark extraction. To address this challenge, we propose SemGuard, a simple yet effective semantics-decoupled watermarking framework that learns to suppress scene-dependent semantic interference during universal message decoder pretraining. Specifically, SemGuard combines message-related CLIP text features with message-independent visual features extracted from unwatermarked scene images, constructing training representations with controllable semantic interference relevant to the target Gaussian assets. A progressive semantic interference curriculum gradually increases the contribution of visual features, allowing the decoder to first learn reliable message representations and then adapt to increasingly strong scene-dependent semantic interference. After pretraining for a given message length and semantic image pool, the decoder is frozen and reused across multiple Gaussian assets whose visual semantics are covered by the pretraining data. Experiments on static and dynamic Gaussian Splatting assets demonstrate improved rendering fidelity alongside reliable watermark extraction, while evaluations on static assets further show enhanced robustness against image-space distortions.",
-    "link": "http://arxiv.org/abs/2611.28636v1",
-    "published": "2026-11-21",
-    "category": "cs.CV",
-    "tags": [
-      "Gaussian Splatting",
-      "Watermarking",
-      "Copyright Protection",
-      "CLIP",
-      "Semantic Decoupling"
-    ],
-    "tldr": "提出SemGuard语义解耦水印框架，以渐进语义干扰课程预训练通用解码器，提升高斯泼溅资产水印提取可靠性。",
-    "motivation": "CLIP引导的高斯泼溅水印中，通用消息解码器仅用文本水印表示预训练，却需从同时包含水印信息和场景语义的视觉特征中提取消息，文本预训练未显式处理场景相关语义干扰，导致水印提取不可靠。",
-    "method": "SemGuard将消息相关CLIP文本特征与来自无水印场景图像的消息无关视觉特征组合，构建语义干扰可控的训练表示；并采用渐进式语义干扰课程逐步增大视觉特征贡献，使解码器先学习可靠消息表示，再适应不断增强的场景语义干扰，预训练后冻结并复用于语义覆盖范围内的高斯资产。",
-    "result": "在静态与动态高斯泼溅资产上，SemGuard在提升渲染保真度的同时实现可靠水印提取；静态资产实验还表明其对图像空间失真具有更强鲁棒性（摘要未提供具体量化指标）。",
-    "conclusion": "SemGuard通过解耦消息语义与场景语义干扰，为高斯泼溅资产版权保护提供简单有效的通用水印解码方案，并可跨多个语义覆盖的资产复用冻结解码器。"
-  },
-  {
-    "id": "http://arxiv.org/abs/2611.28608v1",
-    "title": "VUOD: A Versatile Unsupervised Outlier Detection Framework for Natural, Industrial, Medical Images and Beyond",
-    "authors": [
-      "Zhonghang Liu",
-      "Siyuan Chen",
-      "Jingwen Yu",
-      "Changshuo Wang",
-      "Kunyang Li",
-      "Jiangbo Lu"
-    ],
-    "abstract": "Unsupervised outlier detection that automatically identifies whether visual systems involve anomalous images is a significant research topic. However, most approaches are limited to natural images because they rely on frozen and pre-trained feature extractors. So that their performance cannot be maintained in practical scenarios, especially for industrial inspection and medical imaging. In this work, we first revisit this task and then introduce a versatile unsupervised outlier detection framework to enrich the application domains. The core idea of this framework is to improve feature discriminativess via exploiting intrinsic distribution priors. Evaluated on 3 domains and 14 benchmark datasets, our proposed solution achieves state-of-the-art performance and significantly outperforms existing methods. More importantly, we show its plug-and-play property that can be integrated into diverse visual applications to improve their robustness, such as image classification and 3D reconstruction.",
-    "link": "http://arxiv.org/abs/2611.28608v1",
-    "published": "2026-11-21",
-    "category": "cs.CV",
-    "tags": [
-      "Outlier Detection",
-      "Unsupervised Learning",
-      "Industrial Inspection",
-      "Medical Imaging",
-      "Feature Representation"
-    ],
-    "tldr": "提出通用无监督离群检测框架VUOD，利用内在分布先验提升特征判别性，跨自然、工业与医学图像取得SOTA。",
-    "motivation": "现有无监督离群检测多依赖冻结的预训练特征提取器，局限于自然图像，在工业检测和医学影像等实际场景中性能难以保持。",
-    "method": "提出VUOD通用框架，核心是利用数据内在分布先验增强特征判别性，实现跨领域无监督离群检测，并具备即插即用能力。",
-    "result": "在3个领域14个基准数据集上评估，VUOD达到SOTA并显著优于现有方法；还可嵌入图像分类、3D重建等视觉应用以提升鲁棒性。",
-    "conclusion": "该工作扩展了无监督离群检测的应用域，提供通用且可插拔的检测方案，对工业、医学及更广泛视觉任务具有潜在影响。"
-  },
-  {
-    "id": "http://arxiv.org/abs/2611.28591v1",
-    "title": "CAR3T: Generalizable Calibration-Guided Reference-View Attention Reuse for Multi-View 3D Transformers",
-    "authors": [
-      "Lan Wei",
-      "Haosong Peng",
-      "Sicheng Tian",
-      "Tianyu Qi",
-      "Wenchao Xu",
-      "Lei Xue",
-      "Yufeng Zhan",
-      "Yuanqing Xia"
-    ],
-    "abstract": "Feed-forward multi-view 3D reconstruction relies on global attention for cross-view aggregation, but the attention cost grows quadratically with the number of views, making inference increasingly expensive for larger inputs. Existing acceleration methods compress tokens or sparsify attention, potentially losing geometric detail or restricting cross-view aggregation while leaving redundancy among attention outputs underexploited. We observe similar cross-view attention distributions in certain layers, revealing an opportunity to reduce repeated global aggregation through output reuse. However, the layers suitable for reuse vary with the input, and reusing one layer alters the features received by later layers. Similarity at individual layers therefore cannot characterize the combined effect of multiple reuse decisions on output drift. To address these challenges, we propose CAR3T, a training-free framework combining reference-view attention output reuse with offline risk calibration and online dynamic layer selection. Calibration models cumulative reuse risk, while online selection adapts reuse to each input under a calibrated budget. CAR3T retains all input tokens and attends to the keys and values of all views, reducing the core attention computation in selected layers from quadratic to linear. Experiments on VGGT, DA3, and $π^3$ show forward speedups up to $1.41\\times$ with at most 100 views and $1.75\\times$ on longer sequences, with accuracy trade-offs across backbones and datasets.",
-    "link": "http://arxiv.org/abs/2611.28591v1",
-    "published": "2026-11-21",
-    "category": "cs.CV",
-    "tags": [
-      "Multi-View 3D Reconstruction",
-      "3D Transformers",
-      "Attention Reuse",
-      "Training-Free Acceleration"
-    ],
-    "tldr": "CAR3T以免训练的风险校准与动态层选择复用参考视图注意力输出，将选定层核心注意力从二次降为线性，实现多视图3D Transformer加速。",
-    "motivation": "多视图3D重建中的全局注意力计算随视图数二次增长，现有token压缩或注意力稀疏化会损失几何细节或限制跨视图聚合，且未充分利用注意力输出冗余。",
-    "method": "提出免训练CAR3T框架：离线校准多层级联复用风险，在线为每个输入动态选择可复用层；被选层复用参考视图注意力输出，同时保留全部输入token并访问所有视图的key/value，使核心注意力由二次降为线性。",
-    "result": "在VGGT、DA3和π^3上，最多100视图时前向加速最高1.41×，更长序列最高1.75×；不同骨干与数据集上存在精度权衡。",
-    "conclusion": "CAR3T在不训练的情况下缓解多视图3D Transformer的注意力瓶颈，为可扩展的跨视图聚合提供实用加速路径，并揭示输出复用需结合累积风险校准与输入自适应选择。"
-  },
-  {
-    "id": "http://arxiv.org/abs/2611.28520v1",
-    "title": "VG3R: Video Generation Model for Feed-Forward 3D Reconstruction",
-    "authors": [
-      "Jingong Chen",
-      "Qingwen Zhang",
-      "Lin Lian",
-      "Xinxin Zuo",
-      "Yang Wang",
-      "Chulwoo Pack",
-      "Kyle Gao",
-      "Patric Jensfelt",
-      "Kwanghee Won"
-    ],
-    "abstract": "Video generation models are widely used as 3D priors for novel view synthesis and 3D scene generation. Fine-tuned for perception, generation models also excel at dense prediction such as depth estimation. However, methods that apply video generation models to 3D reconstruction either predict depth without cameras or generate geometry and estimate cameras through many iterative denoising steps, which makes them slower. In this paper, we present $\\textbf{VG3R}$, which turns a pretrained video generation model into a feed-forward 3D reconstruction model. Our key observation is that such a model already captures the depth and camera motion of a video, but not in the form required for reconstruction. We introduce two components: $\\textit{clip-level shift prediction}$, which corrects depth distortion caused by the unknown shift in decoded inverse depth, and a $\\textit{multi-layer camera head}$, which predicts per-frame cameras parameters by combining features across transformer blocks. Using Wan2.1 as its video backbone, VG3R reconstructs a scene and estimate the camera of every frame without iterative denoising. It achieves the lowest ATE and reconstruction errors among methods built on video generation models, runs about 4 and 14 times faster than Aether and Geo4D. VG3R also demonstrates competitive depth estimation and 3D reconstruction performance compared with geometry foundation models. Project page: https://github.com/KTH-RPL/VG3R",
-    "link": "http://arxiv.org/abs/2611.28520v1",
-    "published": "2026-11-21",
-    "category": "cs.CV",
-    "tags": [
-      "3D Reconstruction",
-      "Video Generation",
-      "Camera Pose Estimation",
-      "Feed-Forward",
-      "Depth Estimation"
-    ],
-    "tldr": "VG3R将预训练视频生成模型转为无需迭代去噪的前馈3D重建与相机估计模型。",
-    "motivation": "现有将视频生成模型用于3D重建的方法要么只预测深度而不估计相机，要么需通过多步迭代去噪生成几何并估计相机，导致速度较慢。本文旨在构建一个快速的前馈模型，同时完成场景重建与逐帧相机估计。",
-    "method": "作者观察到预训练视频生成模型已隐含视频中的深度与相机运动，但形式不适合直接重建。VG3R引入clip-level shift prediction校正解码逆深度中未知偏移造成的深度畸变，并设计multi-layer camera head融合Transformer各层特征以预测逐帧相机参数；以Wan2.1为视频骨干，无需迭代去噪即可前馈输出重建与相机。",
-    "result": "在基于视频生成模型的方法中，VG3R取得最低的ATE和重建误差，运行速度分别约为Aether和Geo4D的4倍和14倍；其深度估计与3D重建性能也可与几何基础模型竞争。",
-    "conclusion": "VG3R证明预训练视频生成模型可被高效转化为前馈3D重建器，在避免迭代去噪的同时提升速度与精度，为快速3D感知和场景重建提供了新路线。"
   }
 ]
