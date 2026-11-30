@@ -1,5 +1,219 @@
 [
   {
+    "id": "http://arxiv.org/abs/2611.37956v1",
+    "title": "4EVER: Efficient and Exact Rendering for Volumetric Video with 4D Ellipsoids",
+    "authors": [
+      "Florian Hahlbohm",
+      "Linus Franke",
+      "Vladislav Golyanik",
+      "Martin Eisemann",
+      "Marcus Magnor"
+    ],
+    "abstract": "Dynamic scene reconstruction methods based on 4D Gaussians suffer from popping, aliasing, and flickering because they inherit the rasterizer approximations of 3D Gaussian Splatting (3DGS). They project primitives instead of integrating them along the ray, blend them in a per-view global order, and sample them without regard to the pixel footprint or the frame rate. Exact Volumetric Ellipsoid Rendering (EVER) removes the first two approximations for static scenes, but it requires a ray tracer, and its hard-edged primitives represent fire and smoke poorly. We present 4EVER, which builds on the observation that exact rendering is affordable in a rasterizer if it is limited to where it matters. First, to render every frame exactly, we represent the scene with 4D ellipsoids, whose temporal slices are 3D ellipsoids, and give them soft Epanechnikov edges and anti-aliasing in space and time. Second, to render in real time, our rasterizer integrates the nearest primitives of every pixel exactly, including their overlap, and blends the remainder in a per-tile depth order, and we regularize our models to concentrate the opacity in the nearest primitives. Third, to capture fast motion, we initialize moving content densely with velocities and give every primitive its own optimizer clock, so that short-lived primitives do not fade out between their observations. On established benchmarks, 4EVER reduces mean squared error over prior art by more than 10% on average, both on full frames and in moving regions. Complemented by a controlled comparison with 4D Gaussians and a WebGL viewer for mobile devices, 4EVER makes exact rendering practical for volumetric video.",
+    "link": "http://arxiv.org/abs/2611.37956v1",
+    "published": "2026-11-27",
+    "category": "cs.CV",
+    "tags": [
+      "Volumetric Video",
+      "4D Ellipsoids",
+      "Rasterization",
+      "Novel View Synthesis",
+      "Real-time Rendering"
+    ],
+    "tldr": "4EVER 用4D椭球与局部精确光栅化实现高效无伪影的体积视频渲染。",
+    "motivation": "基于4D Gaussians的动态场景重建因继承3DGS光栅化近似而出现跳变、混叠和闪烁；EVER虽对静态场景精确，却依赖光线追踪且硬边图元难以表现火焰和烟雾。4EVER旨在让精确渲染在光栅化器中以实时、实用的方式用于体积视频。",
+    "method": "采用4D椭球表示场景，其时间切片为3D椭球，并赋予软Epanechnikov边缘及空间和时间抗锯齿；光栅化器精确积分每像素最近图元（含重叠），其余图元按分块深度顺序混合，并正则化使不透明度集中于最近图元；对快速运动内容用速度密集初始化，并为每个图元设置独立优化器时钟。",
+    "result": "在既有基准上，4EVER在全帧和运动区域将均方误差平均降低超过10%；并与4D Gaussians进行受控比较，同时提供面向移动设备的WebGL查看器。",
+    "conclusion": "4EVER在光栅化框架内实现实用化的精确渲染，兼顾实时性与抗伪影能力，推动体积视频应用；其贡献包括4D椭球表示、局部精确光栅化与逐图元优化时钟。"
+  },
+  {
+    "id": "http://arxiv.org/abs/2611.37898v1",
+    "title": "AnyStitch: Generative Large Parallax Image Stitching",
+    "authors": [
+      "Zixuan Chen",
+      "Lingen Li",
+      "Junhao Zhuang",
+      "Ruikang Li",
+      "Tianfan Xue"
+    ],
+    "abstract": "Wide field-of-view panorama stitching is important for computational photography and immersive visual applications, but often faces some challenges like severe geometric disparities. The typical \"warp-and-blend\" stitching technique only works with limited parallax and fails on large-parallax scenes, due to its inherent restriction to 2D geometric transformations that cannot resolve underlying 3D structures. To break this limitation, we present AnyStitch, a generative framework that can merge multiple reference images with large parallax into a seamless panorama. Unlike previous methods, we formulate the stitching problem as a reference-based image generation process, which naturally avoids stitching artifacts. Specifically, we propose a Hierarchical Projected Rotary Positional Encoding (HPRoPE) based on a 3D feed-forward model to establish accurate geometric relationships between the inputs and the panoramic canvas while preserving fidelity. Given that the resolution of the generated image varies with the number of inputs, we design a spatial autoregressive generation strategy to generate visually coherent panoramas at flexible resolutions. Finally, to enable the supervised fine-tuning of the proposed model, we construct a paired dataset utilizing 3D Gaussian Splatting (3DGS) scenes. Experiments demonstrate that AnyStitch can seamlessly stitch a variable number of inputs (like 22 views in teaser) with large camera motion, support flexible control of target view and projection type, and handle simple dynamic scenes. Project page: https://cecret3350.github.io/AnyStitch/.",
+    "link": "http://arxiv.org/abs/2611.37898v1",
+    "published": "2026-11-27",
+    "category": "cs.CV",
+    "tags": [
+      "Image Stitching",
+      "Generative Models",
+      "Large Parallax",
+      "3D Gaussian Splatting",
+      "Panorama"
+    ],
+    "tldr": "AnyStitch将大视差图像拼接重构为参考图像生成，实现多视图无缝全景。",
+    "motivation": "传统warp-and-blend拼接受限于有限视差和2D几何变换，难以解析大视差场景中的3D结构，容易产生严重几何差异与拼接伪影。该工作旨在突破上述限制，实现多参考图像的大视差无缝全景拼接。",
+    "method": "AnyStitch将拼接问题建模为参考图像生成过程，提出基于3D前馈模型的Hierarchical Projected Rotary Positional Encoding（HPRoPE），以建立输入图像与全景画布间的准确几何关系并保持保真度；同时设计空间自回归生成策略，支持可变数量输入和灵活分辨率；并利用3D Gaussian Splatting（3DGS）场景构建配对数据集进行监督微调。",
+    "result": "摘要未提供量化指标；实验表明AnyStitch能够无缝拼接可变数量输入（如22个视图）和大相机运动场景，支持目标视图与投影类型的灵活控制，并能处理简单动态场景。",
+    "conclusion": "AnyStitch提出生成式大视差图像拼接框架，自然规避传统拼接伪影，并扩展了多视图全景拼接在计算摄影与沉浸式视觉应用中的能力。其参考生成式建模、HPRoPE与空间自回归策略为复杂视差下的全景生成提供了新思路。"
+  },
+  {
+    "id": "http://arxiv.org/abs/2611.37888v1",
+    "title": "Localization Is Sufficient for GPS-Denied Aerial Navigation",
+    "authors": [
+      "Rukai Gao",
+      "Michael Lanier",
+      "Eric Xing",
+      "Nathan Jacobs"
+    ],
+    "abstract": "Zero-shot visual place recognition against georeferenced aerial imagery supports accurate GPS-denied UAV position estimation without task-specific training, but existing results rely on prescribed flight paths, inertial odometry, and maps that describe the current scene. We study what happen when the loop is closed: a UAV released at an unknown position must reach a known goal using only sequential observations and a pre-acquired reference map, with no route, no inertial odometry in the localization chain, and no training. We formalize this setting as a continuous POMDP and prove a finite-sample bound showing that the belief concentrates at a rate given by the difference between two divergences, terrain distinctiveness and reference-map staleness, and that the controller enters this rate only by choosing where the margin is sampled. A matching lower bound follows: where the margin is near-uniform over the reachable region, an information-seeking detour can improve concentration by at most a map-determined factor, and where staleness dominates it cannot help at all. Between these lies a regime of sharply varying margin in which a detour can pay, and which our benchmarks do not isolate. Empirically, we find that localization is the binding constraint: a particle filter weighted by off-the-shelf foundation-model descriptors and guided by direct goal-pointing reaches success rates of 0.91 and 0.60 across mild and severe mapchange benchmarks (temporally extended SwissView and post-disaster xBD), outperforming the strongest reinforcement learning baseline (0.76 and 0.36) and a SLAM+A pipeline (0.51 and 0.08). The advantage widens as the map ages: SLAM+A falls from 0.51 to 0.08 under structural change, the belief-space approach from 0.91 to 0.60. As the analysis predicts, four active-localization mechanisms give no improvement on these two benchmarks and often cost efficiency.",
+    "link": "http://arxiv.org/abs/2611.37888v1",
+    "published": "2026-11-27",
+    "category": "cs.CV",
+    "tags": [
+      "UAV",
+      "GPS-Denied Navigation",
+      "Visual Localization",
+      "POMDP",
+      "Place Recognition"
+    ],
+    "tldr": "无GPS、无航迹与无惯性里程计时，仅靠顺序视觉观测和参考地图，粒子滤波定位即可支撑无人机到达目标。",
+    "motivation": "现有零样本视觉地点识别虽可用于GPS拒止无人机定位，但依赖预设航线、惯性里程计和描述当前场景的地图，尚未验证闭环自主导航。本文研究无人机从未知位置出发，仅用顺序观测和预获取参考地图到达已知目标的问题。",
+    "method": "将任务建模为连续POMDP，证明信念集中的有限样本界由地形可区分性与参考地图陈旧性两个散度之差决定，并给出匹配下界分析主动绕行收益。实现上采用基础模型描述子加权的粒子滤波，并由直接指向目标点的策略引导控制，无需任务训练和定位链中的惯性里程计。",
+    "result": "在时间扩展SwissView和灾后xBD的轻微/严重地图变化基准上，成功率分别为0.91和0.60，优于最强强化学习基线的0.76/0.36和SLAM+A的0.51/0.08。地图老化时SLAM+A在结构变化下从0.51降至0.08，而信念空间方法从0.91降至0.60；四种主动定位机制无提升且常降低效率。",
+    "conclusion": "结果表明定位是GPS拒止空中导航的瓶颈约束，基于基础模型描述子的信念空间定位在无训练、无惯性里程计闭环中具有优势。理论分析界定了主动信息收集仅在边际变化区域可能有益，为后续基准设计提供方向。"
+  },
+  {
+    "id": "http://arxiv.org/abs/2611.37560v1",
+    "title": "MGOE: Mask-Guided Object Exclusion for Feed-Forward 3D Reconstruction",
+    "authors": [
+      "Yuhang Zhang",
+      "Sören Schwertfeger"
+    ],
+    "abstract": "We introduce MGOE, a mask-guided framework that enables feed-forward 3D reconstruction to exclude user-specified objects and recover background geometry supported by other input views. Dynamic objects can disrupt reconstruction, while even static objects may be unwanted in scene representations used by downstream applications. Deleting unwanted points after reconstruction does not itself recover the occluded background or correct camera pose errors caused by object motion. We train the model through geometry-guided synthetic occlusion, masking surfaces observed in other views while retaining their original geometric supervision. We study feature-wise linear modulation (FiLM) and attention bias as alternative mask-conditioning mechanisms, yielding MGOE(FiLM) and MGOE(AttnBias), respectively. The FiLM variant yields stronger object exclusion on real dynamic scenes, reducing median background depth AbsRel from 0.2457 to 0.0257 and median foreground leakage from 84.01\\% to 2.74\\% on Bonn relative to a controlled fine-tuning baseline. Evaluations on four clean-scene benchmarks further demonstrate that this configuration preserves general-purpose geometric reconstruction performance while improving selected metrics over a controlled fine-tuning baseline. Code is available at https://github.com/witsir/MGOE.",
+    "link": "http://arxiv.org/abs/2611.37560v1",
+    "published": "2026-11-27",
+    "category": "cs.CV",
+    "tags": [
+      "3D Reconstruction",
+      "Object Exclusion",
+      "Mask-Guided",
+      "Feed-Forward",
+      "FiLM"
+    ],
+    "tldr": "MGOE通过掩码引导前馈三维重建排除指定物体并恢复背景几何。",
+    "motivation": "动态物体会干扰三维重建，即使是静态物体也可能不应出现在下游应用所需场景表示中。重建后删除点云无法恢复被遮挡背景，也无法修正物体运动导致的相机位姿误差，因此需要在前馈重建过程中排除用户指定物体。",
+    "method": "提出掩码引导框架MGOE，通过几何引导的合成遮挡训练，在其他视角中遮住待排除表面但保留其原始几何监督。比较FiLM与attention bias两种掩码条件机制，分别形成MGOE(FiLM)与MGOE(AttnBias)。",
+    "result": "在Bonn真实动态场景上，MGOE(FiLM)相对受控微调基线将背景深度中位AbsRel从0.2457降至0.0257，并将前景泄漏中位值从84.01%降至2.74%。在四个干净场景基准上，该配置保持通用几何重建性能，并在部分指标上优于受控微调基线。",
+    "conclusion": "MGOE实现了用户指定物体的掩码引导排除，并在排除物体的同时恢复由其他输入视角支持的背景几何。结果表明FiLM条件在真实动态场景中排除效果更强，且不牺牲通用重建能力，对下游场景表示具有应用价值。"
+  },
+  {
+    "id": "http://arxiv.org/abs/2611.37387v1",
+    "title": "TESLA: Native 4D Gaussian Splatting Generation with Temporally Structured Latents",
+    "authors": [
+      "Weiqi Zhang",
+      "Junsheng Zhou",
+      "Juntong Fang",
+      "Kanle Shi",
+      "Shenkun Xu",
+      "Yu-Shen Liu"
+    ],
+    "abstract": "Diffusion models have achieved remarkable success in image, video, and 3D content creation. However, extending these successes to native 4D model generation remains challenging due to the intricate coupling between temporal geometry and appearance dynamics. Existing approaches typically generate 4D content by synthesizing videos from novel viewpoints, yet they often suffer from poor spatio-temporal consistency across views and time. To address these limitations, we introduce TESLA, a novel feedforward approach for generating native 4D Gaussian Splatting (4DGS) representations. Our key insight is to decouple temporal geometry and appearance generation through a temporally structured latent representation. This decomposition allows us to first establish coarse temporal geometry that captures fundamental structural dynamics, and then synthesize fine-grained appearance details conditioned on this geometric scaffold. To bridge this decoupled representation to the final output, we design a native 4DGS decoder that directly transforms our temporal features into native 4DGS representations, enabling flexible temporal rendering across arbitrary viewpoints and timesteps. Trained on a large collection of curated animated sequences, we extensively evaluate TESLA on the 4DGS generation task, showing superior performance over existing baselines. Project Page: https://weiqi-zhang.github.io/TESLA",
+    "link": "http://arxiv.org/abs/2611.37387v1",
+    "published": "2026-11-27",
+    "category": "cs.CV",
+    "tags": [
+      "4D Gaussian Splatting",
+      "Diffusion Models",
+      "4D Generation",
+      "Temporal Latents",
+      "Feedforward"
+    ],
+    "tldr": "TESLA通过时间结构化潜变量解耦几何与外观，前馈生成原生4D高斯泼溅表示。",
+    "motivation": "现有4D内容生成多依赖新视角视频合成，跨视角与跨时间的一致性较差；同时，原生4D生成中时间几何与外观动态高度耦合，难以直接建模。",
+    "method": "TESLA提出前馈式原生4DGS生成框架，利用时间结构化潜表示解耦时间几何与外观：先建立捕获基本结构动态的粗粒度时间几何，再以其为几何 scaffold 合成细粒度外观；随后通过原生4DGS解码器将时间特征直接转换为4D高斯泼溅表示，支持任意视角与时间步的灵活渲染。",
+    "result": "模型在大量精选动画序列上训练，并在4DGS生成任务上取得优于现有基线的性能；摘要未提供具体量化指标。",
+    "conclusion": "TESLA实现了前馈式原生4DGS生成，通过解耦式时间潜表示提升跨视角与跨时间的一致性，并为4D内容创作提供了可直接渲染的表示方案。"
+  },
+  {
+    "id": "http://arxiv.org/abs/2611.37182v1",
+    "title": "Zero to Hero: 6DoF Pose Estimation Through Cross-Domain Hard Ensemble Distillation",
+    "authors": [
+      "Naser Al-Obeidat",
+      "Ali Rafiaei",
+      "Michael Greenspan"
+    ],
+    "abstract": "Supervised 6DoF object pose estimators provide fast inference but require pose annotations or face a synthetic-to-real domain gap. Zero-shot models can estimate poses for unseen objects without object-specific training, but their inference cost limits deployment. We introduce Zero to Hero (Z2H), a cross-domain hard ensemble distillation framework that uses zero-shot and simulation-trained teachers to label real RGB-D images without real pose annotations. Candidate poses are refined against observed depth, filtered by a pretrained binary verifier, and selected by minimum Chamfer distance. An RGB student is then trained on the resulting silver pseudo-labels together with labeled synthetic images, without modifying its architecture or inference procedure. Across the seven core BOP datasets, ZebraPose improves from 72.0 to 75.4 AR without test-scene images and to 77.7 AR when adaptation also uses unlabeled non-target frames from test scenes. In the latter setting, SurfEmb and GDRNPP reach 70.6 and 74.3 AR, exceeding their listed real-ground-truth-supervised counterparts by 3.3 and 1.5 AR points. Under the Self6D++ protocol on LM-O, Z2H reaches 70.4 ADD(-S). Ablations show that refinement and verification make pseudo-labels more effective, while a matched-image comparison finds that the advantage over ground-truth supervision depends on the dataset. Z2H retains RGB-only student inference; depth and teachers are used only to generate training labels. We release both the BOP silver dataset and the Z2H source code to the public domain upon publication of this work.",
+    "link": "http://arxiv.org/abs/2611.37182v1",
+    "published": "2026-11-27",
+    "category": "cs.CV",
+    "tags": [
+      "6DoF Pose Estimation",
+      "Domain Adaptation",
+      "Knowledge Distillation",
+      "RGB-D",
+      "BOP"
+    ],
+    "tldr": "Z2H通过跨域硬集成蒸馏生成银标伪标签，使RGB学生模型在无真实位姿标注下提升6DoF位姿估计。",
+    "motivation": "监督式6DoF位姿估计推理快，但依赖位姿标注且存在合成到真实域的差距；零样本模型无需对象特定训练即可估计未见对象位姿，但推理成本高，限制实际部署。",
+    "method": "提出Zero to Hero（Z2H）跨域硬集成蒸馏框架，利用零样本与仿真训练教师为真实RGB-D图像生成候选位姿，经深度精化、预训练二值验证器过滤并按最小Chamfer距离选择，得到银标伪标签；随后用银标伪标签与有标注合成图像训练RGB学生模型，不改变其架构或推理流程。",
+    "result": "在七个核心BOP数据集上，ZebraPose在不使用测试场景图像时从72.0提升至75.4 AR，在额外使用测试场景无标注非目标帧时达到77.7 AR；后一设置下SurfEmb和GDRNPP分别达到70.6和74.3 AR，较其真实真值监督版本高3.3和1.5 AR。Self6D++协议下LM-O达到70.4 ADD(-S)，消融显示精化与验证可提升伪标签有效性，而匹配图像比较表明相对真值监督的优势依赖数据集。",
+    "conclusion": "Z2H以跨域硬集成蒸馏和银标伪标签实现无需真实位姿标注的6DoF位姿估计，同时保留仅RGB学生推理，深度与教师仅用于训练标签生成。作者将公开BOP银标数据集与Z2H源代码，为低成本部署和跨域位姿估计提供可复现贡献。"
+  },
+  {
+    "id": "http://arxiv.org/abs/2611.37087v1",
+    "title": "UniFoS: Unifying 3D Foundation Priors with Stereo Geometry for Real-Time Human Gaussian Splatting",
+    "authors": [
+      "Shunyuan Zheng",
+      "Boyao Zhou",
+      "Chenyang Wang",
+      "Kunyi Xie",
+      "Jiajun Zhang",
+      "Boning Liu",
+      "Xin Sun"
+    ],
+    "abstract": "Human novel view synthesis places coupled demands on geometric fidelity, cross-view consistency, and rendering efficiency. Feed-forward Gaussian Splatting has shown strong potential for this task by avoiding per-scene optimization, yet existing stereo-based methods rely heavily on accurate camera calibration and often degrade in occluded or weakly textured regions. As a recent breakthrough, 3D foundation models provide strong global geometric priors and support pose-free reconstruction. However, the predicted depths typically lack fine details and cross-view consistency, while the predicted cameras violate strict epipolar alignment. In this paper, we propose UniFoS, a feed-forward framework that unifies 3D foundation priors with stereo geometry for real-time human Gaussian Splatting at 2K resolution under both calibrated and uncalibrated settings. UniFoS first leverages a frozen 3D foundation model to obtain coarse depths and camera predictions, optionally conditioned on input camera poses. A lightweight iterative depth refinement module then complements the foundation initialization with explicit stereo constraints, converting globally plausible but overly smooth predictions into detail-preserving and view-consistent geometry. For the uncalibrated setting, we further propose a camera self-correction strategy to improve epipolar consistency without ground-truth camera supervision. Finally, a lightweight high-resolution Gaussian rendering module predicts pixel-aligned Gaussian maps for photorealistic rendering. Extensive experiments on synthetic and real-world upper-body human data demonstrate the leading performance of UniFoS on both camera settings. We develop an immersive display system to further validate the potential of UniFoS in human novel view synthesis applications, achieving 30 FPS and 15 FPS rendering at 2K resolution in calibrated and uncalibrated settings, respectively.",
+    "link": "http://arxiv.org/abs/2611.37087v1",
+    "published": "2026-11-27",
+    "category": "cs.CV",
+    "tags": [
+      "Gaussian Splatting",
+      "Human Novel View Synthesis",
+      "Stereo Geometry",
+      "3D Foundation Models",
+      "Real-Time Rendering"
+    ],
+    "tldr": "UniFoS融合3D基础模型先验与立体几何，实现标定与未标定场景下2K实时人体高斯泼溅。",
+    "motivation": "人体新视角合成需同时满足几何保真、跨视角一致与渲染效率；现有基于立体几何的前馈高斯方法依赖精确相机标定，在遮挡和弱纹理区域易退化。3D基础模型虽提供全局几何先验并支持无位姿重建，但其深度细节不足、跨视角一致性差，预测相机也不满足严格极线对齐。",
+    "method": "UniFoS先利用冻结的3D基础模型获得粗深度与相机预测，并可选用输入相机位姿作为条件；随后通过轻量迭代深度细化模块引入显式立体约束，将全局合理但过度平滑的预测转化为保细节且视角一致的几何。针对未标定场景，提出无需真值相机监督的相机自校正策略以提升极线一致性；最后用轻量高分辨率高斯渲染模块预测像素对齐高斯图。",
+    "result": "在合成与真实上半身人体数据上的大量实验表明，UniFoS在标定和未标定两种设置下均取得领先性能；构建的沉浸式显示系统在2K分辨率下分别实现标定场景30 FPS、未标定场景15 FPS渲染。",
+    "conclusion": "UniFoS统一了3D基础模型先验与立体几何约束，兼顾高分辨率人体高斯泼溅的几何质量、跨视角一致性与实时渲染，并展示了在沉浸式人体新视角合成应用中的潜力。"
+  },
+  {
+    "id": "http://arxiv.org/abs/2611.36925v1",
+    "title": "When 3DGS Meets Narrow Baselines",
+    "authors": [
+      "Xiao Zhang",
+      "Yulun Guo",
+      "Junze Zhu",
+      "Yanlin Qian",
+      "Hua Wu",
+      "Yue Ma",
+      "Chen Guoyin"
+    ],
+    "abstract": "3D Gaussian Splatting (3DGS) achieves high-quality, real-time novel-view synthesis, but narrow baselines cannot satisfy the conditions of standard 3DGS. Even when poses and sparse depth can be recovered from such captures, weak parallax leaves the geometry highly uncertain. Previous depth-regularized methods may treat uncertain estimates as exact targets and guide Gaussians to erroneous geometry. More critically, the camera extents, which can be 1%-0.1% of the scene scale, are used to prune the scenes and collapse reconstructions. Beyond this scale mismatch, absolute near cutoffs ignoring reconstruction scale will blur or alias rendering results. To address these challenges, we propose the Narrow-Baseline 3DGS (NBGS). We first represent the scene scale by the depths instead of camera extents to stop the collapse. Then we model each sparse inverse-depth estimate as a normal distribution, and these distributions guide ray supervision. Finally, the near-side bounds of these distributions determine each camera's near plane to remove blurring and aliasing. Across small motion clips, our framework reaches 32.01 dB PSNR, exceeding the SOTA Mip-Splating by 1.38 dB. On narrow-baseline iPhone clips with LiDAR references, it also attains the highest $δ_{1.25}$ accuracy (72.5%), exceeding the SOTA Mip-Splating by 1.1%.",
+    "link": "http://arxiv.org/abs/2611.36925v1",
+    "published": "2026-11-27",
+    "category": "cs.CV",
+    "tags": [
+      "3DGS",
+      "Narrow Baseline",
+      "Depth Regularization",
+      "Novel View Synthesis"
+    ],
+    "tldr": "提出NBGS，用深度定义场景尺度并以稀疏逆深度分布指导射线监督和近平面设置，显著提升窄基线新视角合成与深度精度。",
+    "motivation": "窄基线拍摄不满足标准3DGS条件，弱视差导致几何高度不确定；已有深度正则方法常把不确定深度估计当作精确目标，且相机范围仅为场景尺度的1%-0.1%，易在场景剪枝时导致重建崩塌；绝对近裁剪面忽略重建尺度还会造成模糊或混叠。",
+    "method": "提出Narrow-Baseline 3DGS（NBGS）：首先用深度而非相机范围表示场景尺度以避免崩塌；然后将每个稀疏逆深度估计建模为正态分布，并用这些分布指导射线监督；最后以分布近侧边界确定各相机近平面，以消除模糊和混叠。",
+    "result": "在小运动片段上达到32.01 dB PSNR，比SOTA Mip-Splatting高1.38 dB；在带LiDAR参考的窄基线iPhone片段上取得最高δ_{1.25}精度72.5%，比Mip-Splatting高1.1%。",
+    "conclusion": "NBGS针对窄基线3DGS中的几何不确定、尺度失配和近平面设置问题给出统一方案，在新视角合成质量和深度精度上均优于现有方法，有望提升手持或近距离采集场景的重建鲁棒性。"
+  },
+  {
     "id": "http://arxiv.org/abs/2611.34944v1",
     "title": "AnyCam: Anything Can Represent Camera for Video Generation",
     "authors": [
@@ -2077,330 +2291,5 @@
     "method": "向MASt3R-SLAM输入纯噪声帧与真实暗帧，测量跨视图几何自一致统计，并追踪该统计在关键帧选择、因子图边和重定位阈值中的相反作用。进一步比较低光适配权重与阈值重调，并在Jetson AGX Orin四足机器人上回放ETH3D暗序列。",
     "result": "纯9级量化噪声帧对使网络跨视图几何自一致性达0.936，真实暗帧对为0.935；暗序列处理1605帧仅输出7个关键帧、不拒绝任何因子图边且报告满帧率，但超过95%被接受对应违反真值极线几何。低光权重或重调两个阈值均把跟踪轨迹从1/6提升到5/6，却仍不准确；边缘端在四条路线中最暗两条复现该特征。",
     "conclusion": "研究表明低光下网络并未失去置信度，而是制造了错误置信度；贡献在于定位静默失效机制、给出无需真值与额外计算的关键帧对基线诊断信号，并警示低光适配权重与阈值调整只能撤回错误几何上的置信度，不能恢复正确几何。"
-  },
-  {
-    "id": "http://arxiv.org/abs/2611.29678v1",
-    "title": "Ref2Light: From One Image to Interactive Glasses-Free 3D Characters",
-    "authors": [
-      "Hanzhong Zhang",
-      "Haoyang Wang",
-      "Siyang Song"
-    ],
-    "abstract": "Animating character illustrations on light-field displays demands coherent binocular parallax, real-time pose articulation, and fine-grained expression control. However, existing 2D animation and 3D reconstruction pipelines cannot combine these with rapid character switching. We present Ref2Light, a feed-forward framework that maps a single A-pose illustration and continuous pose and expression controls to display-native light-field animation, without per-character 3D reconstruction, rigging, or test-time optimization. Our key insight is to decompose light-field synthesis into static identity, view-dependent parallax, and control-driven articulation. A shared encoder caches multi-scale identity features once per character for rapid switching. A conditional decoder then synthesizes ordered angular anchors from these features via backward texture transport and direct color synthesis. A global-local control scheme deforms the anchors with head-body controls and uses the updated correspondence fields to track facial regions across views for masked local facial refinement. Finally, calibrated differentiable subpixel interlacing converts the anchors into the native panel raster, enabling end-to-end native supervision without rendering all views at full resolution. On held-out VRoid identities, Ref2Light reduces head-body LPIPS by 20.1%-55.6% over 2D and 3D baselines and lowers non-target change MAE in mouth closure by 95.6%-96.5% versus monolithic decoding, while running at 34.0-40.1 FPS for 1440x2560 native rasters on a consumer GPU. Code and demo are in the Supplementary Material.",
-    "link": "http://arxiv.org/abs/2611.29678v1",
-    "published": "2026-11-22",
-    "category": "cs.CV",
-    "tags": [
-      "Light-Field Display",
-      "Character Animation",
-      "Feed-Forward",
-      "View Synthesis",
-      "Real-Time Rendering"
-    ],
-    "tldr": "Ref2Light 将单张 A-pose 插画与连续姿态表情控制直接映射为光场显示原生 3D 角色动画。",
-    "motivation": "光场显示上的角色动画需要同时具备连贯双目视差、实时姿态驱动、细粒度表情控制和快速角色切换，而现有 2D 动画与 3D 重建流程难以兼顾这些需求。",
-    "method": "提出前馈框架 Ref2Light，将光场合成分解为静态身份、视角相关视差与控制驱动关节运动；共享编码器按角色缓存多尺度身份特征，条件解码器通过反向纹理传输与直接颜色合成生成有序角度锚点。全局-局部控制利用头身控制变形锚点，并用更新后的对应场跨视角跟踪面部区域以进行掩码局部细化，最后通过校准的可微子像素交织转换为原生面板栅格，实现无需全分辨率渲染所有视角的端到端原生监督。",
-    "result": "在留出的 VRoid 身份上，Ref2Light 相比 2D 与 3D 基线将头身 LPIPS 降低 20.1%-55.6%，相比单体解码将嘴部闭合的非目标变化 MAE 降低 95.6%-96.5%，并在消费级 GPU 上以 34.0-40.1 FPS 运行 1440x2560 原生栅格。",
-    "conclusion": "Ref2Light 无需逐角色 3D 重建、绑定或测试时优化，即可实现快速角色切换与实时原生光场动画，为眼镜自由 3D 角色交互展示提供了有效方案。"
-  },
-  {
-    "id": "http://arxiv.org/abs/2611.29630v1",
-    "title": "SuperFine3D: Efficient Global-Local Recursive Refinement for Extremely Detailed 3D Geometry Generation",
-    "authors": [
-      "Lihan Li",
-      "Junwei Zhou",
-      "Yu-wing Tai"
-    ],
-    "abstract": "High-resolution images contain rich visual details that require fine geometric structures for faithful 3D reconstruction. However, generating extremely detailed 3D geometry from images requires substantial computational resources and training data, making high-resolution geometry generation challenging for existing state-of-the-art models. In this paper, we present SuperFine3D, an efficient framework for generating extremely detailed 3D geometry through global-local recursive refinement. SuperFine3D learns a shared refinement operator from paired coarse-to-fine representations and recursively reuses it to progressively synthesize finer geometry beyond the training resolutions, without requiring additional paired supervision at target resolutions. To make recursive refinement computationally efficient, we introduce spatial-cell attention, which restricts high-resolution interactions to local spatial neighborhoods while maintaining bounded communication across neighboring cells. We further propose spatially anchored cross-scale guidance, which leverages globally contextualized coarse geometry to guide local detail synthesis and preserve structural consistency. In addition, geometry-aware training objectives encourage the refinement process to preserve stable geometric structures while introducing fine-grained surface details. Experiments demonstrate that SuperFine3D generates geometry at a $4096^3$ decoder-grid resolution, corresponding to a sparse $256^3$ latent lattice, using a shared refinement operator trained only on $512^3$--$1024^3$ representations. Compared with a full-attention recursive baseline, SuperFine3D achieves a $9.4\\times$ speedup in end-to-end inference and reduces peak GPU memory usage by $23.0\\%$, while improving cross-scale structural consistency and producing cleaner surfaces with finer geometric details.",
-    "link": "http://arxiv.org/abs/2611.29630v1",
-    "published": "2026-11-22",
-    "category": "cs.CV",
-    "tags": [
-      "3D Generation",
-      "Geometry Refinement",
-      "Spatial Attention",
-      "High-Resolution",
-      "Efficient Inference"
-    ],
-    "tldr": "SuperFine3D通过全局-局部递归细化，以共享算子高效生成超精细3D几何。",
-    "motivation": "高分辨率图像包含丰富细节，需要精细几何结构才能忠实重建3D，但现有先进模型在生成极高细节3D几何时面临计算资源和训练数据不足的挑战。",
-    "method": "SuperFine3D从成对粗到细表示中学习共享细化算子，并递归复用以合成超出训练分辨率的更精细几何，且无需目标分辨率的额外成对监督。方法引入spatial-cell attention将高分辨率交互限制在局部空间邻域并保持相邻单元有界通信，同时采用spatially anchored cross-scale guidance和几何感知训练目标来保持结构一致性并引入细粒度表面细节。",
-    "result": "实验在仅使用$512^3$--$1024^3$表示训练的情况下，生成$4096^3$解码网格分辨率、对应稀疏$256^3$潜在格点的几何。相比全注意力递归基线，端到端推理实现$9.4\\times$加速，峰值GPU内存降低$23.0\\%$，并提升跨尺度结构一致性、产生更干净且细节更精细的表面。",
-    "conclusion": "SuperFine3D提出了一种高效全局-局部递归细化框架，显著降低超精细3D几何生成的推理开销与目标分辨率监督需求。其共享细化算子和局部高分辨率注意力设计为高分辨率3D生成提供了可扩展的技术路线。"
-  },
-  {
-    "id": "http://arxiv.org/abs/2611.29614v1",
-    "title": "GravHMR: Coupling SLAM and Human Mesh Recovery in a Shared Gravity Frame",
-    "authors": [
-      "Hanglei Jin",
-      "Chenglu Sun",
-      "Junchen Ge",
-      "Yuchao Wang",
-      "Siqi Chen",
-      "Yuzhi Huang",
-      "Jingyan Jiang",
-      "Zhi Wang"
-    ],
-    "abstract": "Recovering globally consistent 3D human motion from monocular videos remains challenging under dynamic camera motion. Although SLAM and human mesh recovery (HMR) provide complementary camera and body estimates, directly combining them often leads to inconsistent orientations and accumulated trajectory drift. We present GravHMR, a training-free, plug-and-play framework that couples SLAM and HMR through a shared gravity-aligned reference. By allowing gravity to be estimated independently of the HMR backbone, GravHMR accommodates world-grounded HMR models with or without explicit gravity-view representations. Specifically, Yaw-Aware Orientation Optimization (YAOO) resolves heading inconsistencies by correcting body and velocity orientations about the shared gravity axis. Conditioned on these corrected orientations, Gravity-Aware Trajectory Optimization (GATO) anchors root trajectories in the metric SLAM world by jointly leveraging 2D reprojection, the metric scale implicit in the human body, and the body's own motion. On EMDB-2, GravHMR achieves state-of-the-art performance with 154.0 mm W-MPJPE100 using ViPE and 189.8 mm using masked DROID-SLAM, outperforming TRAM (222.4 mm) under the same masked DROID-SLAM camera estimates. It further reduces W-MPJPE100 by 44.3% over GVHMR (276.5 mm) and by 20.0% over GVHMR + HTD-Refine (192.4 mm) with the same HMR backbone.",
-    "link": "http://arxiv.org/abs/2611.29614v1",
-    "published": "2026-11-22",
-    "category": "cs.CV",
-    "tags": [
-      "SLAM",
-      "Human Mesh Recovery",
-      "Gravity Alignment",
-      "Trajectory Optimization",
-      "Monocular Video"
-    ],
-    "tldr": "GravHMR通过共享重力坐标系耦合SLAM与人体网格恢复，无需训练即实现全局一致3D人体运动估计。",
-    "motivation": "单目视频在动态相机运动下恢复全局一致的3D人体运动仍很困难；SLAM与HMR虽互补，但直接融合易产生朝向不一致和轨迹漂移。",
-    "method": "提出免训练、即插即用的GravHMR框架，以共享重力对齐参考耦合SLAM与HMR，并允许重力独立于HMR主干估计。YAOO沿共享重力轴校正身体与速度朝向以解决航向不一致，GATO则结合2D重投影、人体隐含度量尺度和自身运动，将根轨迹锚定到SLAM度量世界。",
-    "result": "在EMDB-2上，使用ViPE时W-MPJPE100达154.0 mm，使用masked DROID-SLAM时达189.8 mm，优于同相机估计下TRAM的222.4 mm。相同HMR主干下，较GVHMR的276.5 mm降低44.3%，较GVHMR+HTD-Refine的192.4 mm降低20.0%。",
-    "conclusion": "GravHMR在无需额外训练的情况下显著提升全局人体运动恢复的朝向一致性与轨迹精度，为SLAM与HMR的即插即用融合提供了有效方案。"
-  },
-  {
-    "id": "http://arxiv.org/abs/2611.29609v1",
-    "title": "JEPA-Shield: Safe Diffusion Planning with Latent World Models via Conformal Shielding",
-    "authors": [
-      "Taekyung Kim",
-      "Ege Yuceel",
-      "Steven Hong",
-      "Georgios Fainekos",
-      "Dimitra Panagou",
-      "Bardh Hoxha"
-    ],
-    "abstract": "Latent world models enable planning from images, but their predictions do not directly establish whether a robot will satisfy physical constraints. We present JEPA-Shield, which connects a frozen action-conditioned Joint-Embedding Predictive Architecture (JEPA) world model to task-space safety enforcement. Two downstream models predict relative motion from imagined latent rollouts and decode unsafe geometry from the current image. Split conformal prediction turns end-to-end motion-prediction errors into multi-horizon uncertainty tubes. A backup-based shield checks these tubes against physical constraints and screens both candidate trajectories and final proposals in diffusion-inspired sampling-based model predictive control. Under the stated exchangeability and initial-backup assumptions, we establish probabilistic constraint satisfaction at action-block boundaries for a returned plan executed without replanning. We also introduce VParkBench, with geometric car and tractor-trailer parking tasks and a editable photorealistic Gaussian-splatting environment. In closed-loop evaluation, JEPA-Shield achieves success rates of 84.4%, 82.3%, and 99.0%, respectively, with no observed constraint violations. Ablations show complementary benefits from shielding and uncertainty calibration. The results demonstrate the importance of grounding latent world-model predictions in task-space quantities and explicitly accounting for prediction uncertainty in safety-critical planning.",
-    "link": "http://arxiv.org/abs/2611.29609v1",
-    "published": "2026-11-22",
-    "category": "cs.AI",
-    "tags": [
-      "Safe Planning",
-      "World Models",
-      "Conformal Prediction",
-      "Diffusion Planning",
-      "Robot Navigation"
-    ],
-    "tldr": "JEPA-Shield将冻结JEPA世界模型与共形预测安全屏蔽结合，在扩散规划中实现任务空间约束满足。",
-    "motivation": "潜在世界模型可从图像进行规划，但其预测不能直接保证机器人满足物理约束。研究旨在将潜在预测落到任务空间安全量，并显式处理端到端运动预测不确定性。",
-    "method": "方法冻结动作条件JEPA世界模型，用两个下游模型从想象潜在 rollout 预测相对运动并从当前图像解码不安全几何。采用split conformal prediction将运动预测误差转化为多horizon不确定性管，结合backup-based shield检查物理约束，并在diffusion-inspired采样MPC中筛选候选轨迹与最终提案；同时提出VParkBench含几何泊车与挂车泊车及可编辑高斯泼溅环境。",
-    "result": "闭环评估中JEPA-Shield在三个任务上成功率分别为84.4%、82.3%和99.0%，未观察到约束违反；消融显示shielding与不确定性校准具有互补收益。",
-    "conclusion": "在给定可交换性与初始backup假设下，方法为不重规划的返回计划在动作块边界提供概率约束满足保证。结果表明将潜在世界模型预测 grounded 到任务空间量并显式考虑预测不确定性对安全关键规划很重要。"
-  },
-  {
-    "id": "http://arxiv.org/abs/2611.29507v1",
-    "title": "A ROS2 based Human-In-The-Loop Framework for UAV Search and Rescue Operations",
-    "authors": [
-      "Anubhav Pandey",
-      "Harshit Nagpal",
-      "Aditya Agarwal",
-      "Tejasvi Alladi",
-      "Fei Richard Yu"
-    ],
-    "abstract": "Existing Unmanned Aerial Vehicle (UAV) autonomy frameworks lack human contextual awareness, limiting real-time adaptability in unstructured Search and Rescue (SAR) environments. To address data availability, we propose a Robot Operating System (ROS2)-based human-in-the-loop (HITL) framework that translates human directional gestures (left/right) into UAV navigation commands using RGB-Depth (RGB-D) sensing and YOLOv11 (You Only Look Once). The deprecation of ROS1 necessitates migrating to ROS2, prioritising real-time communication, scalability, and long-term maintainability. Unlike approaches optimised for peak accuracy under ideal conditions, the proposed system prioritises robustness and real-time deployment in degraded SAR environments. Our system achieves 89% confidence in depth estimation under occlusion and varying environmental conditions in Gazebo-PX4 simulations. In foggy conditions, RGB-D fusion consistently provides more informative cues than RGB alone, with an average improvement of 46.7% across all scenarios and distances. The framework demonstrates superior occlusion handling (+15%), adaptive RGB-D fusion, temporal consistency modelling, and real-time deployment via a ROS2 data distribution service (DDS), with end-to-end latency below 50 ms. We evaluate the modified YOLOv11 and the depth-weighted pose estimation on a held-out simulated test set and on real people from the public UAV-GESTURE dataset, in clear air and in Koschmieder fog. Without retraining, the framework reads the gestures of real people with 80% accuracy, depth keeps 77% at a visibility of 10 m where RGB drops to 24%, and the modified YOLOv11 reaches 91% in simulation and 99% on held-out real people when trained on real data. The open-source ROS2 implementation eases the transition of SAR-UAV platforms from ROS1, enabling UAVs to act directly on operator gestures without complex path planning.",
-    "link": "http://arxiv.org/abs/2611.29507v1",
-    "published": "2026-11-22",
-    "category": "cs.CV",
-    "tags": [
-      "UAV",
-      "Search and Rescue",
-      "Human-in-the-Loop",
-      "RGB-D",
-      "ROS2"
-    ],
-    "tldr": "提出基于ROS2的RGB-D人机回环框架，将手势实时转换为无人机导航指令以提升SAR鲁棒性。",
-    "motivation": "现有无人机自主框架缺乏人类上下文感知，难以在非结构化搜救环境中实时适应；同时ROS1弃用要求迁移至ROS2以保障实时通信、可扩展性与长期维护。该工作优先考虑退化SAR环境下的鲁棒性和实时部署，而非理想条件下的峰值精度。",
-    "method": "提出基于ROS2的人机回环框架，利用RGB-D感知与YOLOv11将左右方向手势转换为无人机导航命令，并采用深度加权位姿估计、自适应RGB-D融合和时间一致性建模。系统通过ROS2 DDS实现实时通信，并在Gazebo-PX4仿真、UAV-GESTURE公开数据集及Koschmieder雾条件下评估。",
-    "result": "在遮挡与变化环境下深度估计置信度达89%，雾天RGB-D融合较RGB平均提升46.7%，遮挡处理提升15%，端到端延迟低于50 ms。真实人员无重训练手势识别准确率达80%；10 m能见度下深度保持77%，RGB降至24%；修改后YOLOv11在仿真达91%，真实数据训练后在留出真实人员上达99%。",
-    "conclusion": "开源ROS2实现便于SAR-UAV平台从ROS1迁移，使无人机无需复杂路径规划即可直接响应操作员手势。该框架面向退化SAR环境强调鲁棒性与实时部署，具备实际应用潜力。"
-  },
-  {
-    "id": "http://arxiv.org/abs/2611.29421v1",
-    "title": "A colour-marker tracker for pose estimation of slender surgical instruments: vision-language-model-guided adaptive colour calibration",
-    "authors": [
-      "Jaesung Hong",
-      "Dong Won Lee"
-    ],
-    "abstract": "Slender surgical instruments need small, narrow markers for camera-based pose estimation. A colour-stripe marker fits this requirement, but its colours in the image drift from the design values with lighting, printing and camera settings. Because the colours can only be corrected after the marker has been found, methods that rely on the design colours face a circular problem. We propose vision-language-model (VLM)-based adaptive colour calibration and compare it with two rule-based methods, which re-measure the colours from detections made with the design colours: Initial colour update does so once after tracking starts, and Colour adaptation continuously during tracking. VLM guidance uses a fine-tuned VLM to find the markers without relying on the design colours and builds the colour profile from their pixels. Recall/F1 (%) for Initial colour update, Colour adaptation and VLM guidance were 92.0/95.7, 87.8/93.3 and 98.2/99.1 on 672 synthetic image pairs; 51.3/67.2, 48.8/65.0 and 83.8/87.0 on eight degraded laboratory videos; and 38.9/55.2, 19.7/29.7 and 100/100 on a surgical-robot (da Vinci) video with strongly shifted colours. In that video the rule-based methods never found the purple/cyan marker, whereas VLM guidance found all 234 markers with no false positives. In a simulation, the hue boundary between the two stripes moved by less than 0.1 pixel for exposure gains of 0.5-2.0, compared with 2.9-4.0 pixels for a boundary found with a fixed brightness threshold. When the degradation is mild, the rule-based methods, which need no training and no GPU, are sufficient. When the colours change greatly, the gain comes from a VLM-guided candidate search that does not rely on the design colours. Combining colour-stripe markers with adaptive colour calibration enables tracking of slender surgical instruments with small markers.",
-    "link": "http://arxiv.org/abs/2611.29421v1",
-    "published": "2026-11-22",
-    "category": "cs.CV",
-    "tags": [
-      "Surgical Instrument Tracking",
-      "Pose Estimation",
-      "Color Calibration",
-      "Vision-Language Model",
-      "Marker Tracking"
-    ],
-    "tldr": "提出VLM引导的自适应颜色校准，使细长手术器械的小型色条标记在颜色漂移下仍可稳定跟踪与位姿估计。",
-    "motivation": "细长手术器械要求标记小而窄，色条标记虽适用，但其图像颜色会随光照、打印和相机设置偏离设计值；且颜色只能在找到标记后校正，依赖设计颜色的方法存在循环困境。",
-    "method": "提出基于微调VLM的自适应颜色校准：VLM在不依赖设计颜色的情况下搜索标记候选，并利用其像素构建颜色轮廓；与两种规则式方法（初始颜色更新、跟踪中持续颜色自适应）进行对比。",
-    "result": "在672对合成图像上，Initial colour update、Colour adaptation和VLM guidance的Recall/F1分别为92.0/95.7、87.8/93.3、98.2/99.1；八段退化实验室视频上为51.3/67.2、48.8/65.0、83.8/87.0；在颜色强烈偏移的da Vinci手术机器人视频上为38.9/55.2、19.7/29.7、100/100，VLM找到全部234个标记且无误检。仿真中曝光增益0.5–2.0时，双条纹色相边界移动小于0.1像素，而固定亮度阈值法为2.9–4.0像素。",
-    "conclusion": "轻度退化时无需训练和GPU的规则式方法已足够；颜色大幅变化时，收益来自不依赖设计颜色的VLM引导候选搜索。将色条标记与自适应颜色校准结合，可支持小标记下细长手术器械的跟踪与位姿估计。"
-  },
-  {
-    "id": "http://arxiv.org/abs/2611.29388v1",
-    "title": "SpectralGS: Spectral Gaussian Splatting for Unsupervised Spectral Super-Resolution",
-    "authors": [
-      "Qiaoying Qu",
-      "Bin Pan",
-      "Chen Jia",
-      "Haiyang Xu",
-      "Xia Xu",
-      "Zhenwei Shi"
-    ],
-    "abstract": "Unsupervised spectral super-resolution aims to recover spectral information from RGB images without paired hyperspectral data. However, the limited spectral information in RGB observations makes learning an effective spatial-spectral representation challenging, requiring the incorporation of structured spectral modeling with sensor imaging. In this paper, we propose SpectralGS, a spectral Gaussian splatting framework comprising two components: Shared Spectral Gaussian Representation and Spectral Response Projection Rendering. The representation module constructs a continuous spatial-spectral representation via shared spectral and local spatial Gaussian primitives, exploiting the low-rank spectral structure of hyperspectral images. The rendering module utilizes the spectral response function (SRF) to apply integral projection to the continuous representation, blending it to generate an RGB image. Consistency between the rendered and observed RGB images provides training supervision. Our main contribution is a Gaussian splatting framework that integrates structured continuous spatial-spectral representation with imaging response-based rendering, enabling unsupervised spectral reconstruction. Extensive experiments demonstrate that our method outperforms current state-of-the-art methods.",
-    "link": "http://arxiv.org/abs/2611.29388v1",
-    "published": "2026-11-22",
-    "category": "cs.CV",
-    "tags": [
-      "Spectral Super-Resolution",
-      "Gaussian Splatting",
-      "Unsupervised Learning",
-      "Hyperspectral Imaging"
-    ],
-    "tldr": "SpectralGS 通过共享光谱高斯表示与 SRF 投影渲染，实现无监督光谱超分辨。",
-    "motivation": "无监督光谱超分辨需在缺乏配对高光谱数据时从 RGB 图像恢复光谱信息，但 RGB 观测中的光谱信息有限，难以学习有效的空间-光谱表示，因此需要将结构化光谱建模与传感器成像过程结合。",
-    "method": "提出 SpectralGS 框架，包含共享光谱高斯表示与光谱响应投影渲染两个模块：前者利用共享光谱和局部空间高斯基元，并借助高光谱图像的低秩光谱结构构建连续空间-光谱表示；后者利用光谱响应函数 SRF 对连续表示进行积分投影并混合生成 RGB 图像，以渲染 RGB 与观测 RGB 的一致性作为训练监督。",
-    "result": "大量实验表明该方法优于当前最先进方法；摘要未提供具体量化指标。",
-    "conclusion": "主要贡献是提出一种融合结构化连续空间-光谱表示与基于成像响应渲染的高斯泼溅框架，从而实现无监督光谱重建，并展现出优于现有方法的性能。"
-  },
-  {
-    "id": "http://arxiv.org/abs/2611.29341v1",
-    "title": "MIMORPHEUS: Rethinking Cross-Modal Supervision for Human Pose Estimation from Radar Signals",
-    "authors": [
-      "Shizhao Zhang",
-      "Yanyan Zhang",
-      "Deshui Yu",
-      "Jun Pan",
-      "Guangyou Fang"
-    ],
-    "abstract": "Deep learning has shown promise for estimating human pose with multiple-input multiple-output (MIMO) radar through walls. Building paired radar and pose datasets demands considerable time and manual effort, while large visual pose datasets provide no corresponding radar echoes. Physical simulation can supply synthetic signals, but requires expertise in scattering models and can leave a gap between simulated and real data. To address this challenge, we introduce MIMORPHEUS, a framework that generates radar echoes from 3D human poses through conditional diffusion. To prepare echo and pose representations, MIMO-VAE compresses the echoes according to their channel and fast time sample structure, while SkeleCoder learns pose features through contrastive alignment with echo features. These pose features then guide diffusion in the MIMO-VAE latent space, and the VAE decoder reconstructs echoes from the generated latents. Once trained, the generator augments radar data by producing different echoes for a recorded pose and supplies the radar modality for pose annotations in existing visual datasets. In data augmentation experiments, our method reduces MPJPE by 6.8%-11.2% across four radar pose estimators. Transfer experiments with three public pose datasets also show that visual pose annotations can supply useful radar training data. Code will be made publicly available on GitHub.",
-    "link": "http://arxiv.org/abs/2611.29341v1",
-    "published": "2026-11-22",
-    "category": "cs.CV",
-    "tags": [
-      "Radar Pose Estimation",
-      "Cross-Modal Supervision",
-      "Conditional Diffusion",
-      "MIMO-VAE",
-      "Data Augmentation"
-    ],
-    "tldr": "MIMORPHEUS 用条件扩散从3D人体姿态生成雷达回波，实现跨模态监督并提升雷达姿态估计。",
-    "motivation": "雷达穿墙人体姿态估计受限于配对雷达回波与姿态标注稀缺；现有视觉姿态数据无对应雷达信号，物理仿真又依赖散射建模且存在仿真到真实域差距。",
-    "method": "提出 MIMORPHEUS：用 MIMO-VAE 按通道与快时间采样结构压缩雷达回波，SkeleCoder 通过对比对齐学习姿态特征；姿态特征在 MIMO-VAE 隐空间引导条件扩散生成回波，并由 VAE 解码器重建。训练后可为录制姿态生成多样化回波以增强雷达数据，并为视觉数据集中的姿态标注补全雷达模态。",
-    "result": "在四个雷达姿态估计器上，数据增强使 MPJPE 降低 6.8%–11.2%；在三个公开姿态数据集上的迁移实验表明视觉姿态标注可提供有用的雷达训练数据。",
-    "conclusion": "MIMORPHEUS 通过从3D姿态生成雷达回波实现跨模态监督，缓解配对数据稀缺并连接视觉姿态数据与雷达模态；其增强与迁移效果显示该思路可提升雷达人体姿态估计，代码将公开。"
-  },
-  {
-    "id": "http://arxiv.org/abs/2611.29236v1",
-    "title": "Complementary Geometry in Gaussian Splatting",
-    "authors": [
-      "Mingle Jiang",
-      "Jikui Zhou",
-      "Chenghan Lyu",
-      "Rui Xu",
-      "Yunke Wang",
-      "Chang Xu"
-    ],
-    "abstract": "Gaussian Splatting has achieved high visual quality in novel view synthesis, but the accuracy of its rendered geometry remains a challenge. In particular, the rendered depth is computed as an opacity-weighted average along each ray, which may not correspond to the actual scene surface. In this paper, we observe that depth predictions from different views of the same frozen Gaussian representation exhibit complementary errors, allowing us to improve novel-view geometry using information from other views without modifying the original representation. Based on this observation, we propose REVEAL, a general framework that selectively refines novel-view depth using complementary geometric information. Specifically, we first reproject depth predictions from source views to the target view and combine them using robust multi-view consensus. We then introduce a learned selection mechanism to determine whether the candidate depth is more accurate than the original prediction, based on the expected reduction in depth error. In addition, we introduce RIG, a real-world benchmark captured with synchronized RGB-D cameras, which provides ground-truth depth for evaluating both static and dynamic reconstruction models. Experiments on 6 Gaussian Splatting backbones across 3 benchmarks show that REVEAL consistently improves depth accuracy while maintaining comparable rendering quality.",
-    "link": "http://arxiv.org/abs/2611.29236v1",
-    "published": "2026-11-22",
-    "category": "cs.CV",
-    "tags": [
-      "Gaussian Splatting",
-      "Depth Refinement",
-      "Multi-View Consensus",
-      "Novel View Synthesis",
-      "RGB-D Benchmark"
-    ],
-    "tldr": "REVEAL利用多视角互补几何信息选择性优化Gaussian Splatting新视角深度，并发布RIG真实基准。",
-    "motivation": "Gaussian Splatting在新视角合成中视觉质量高，但其渲染深度是沿射线的透明度加权平均，可能不对应真实场景表面。作者观察到同一冻结Gaussian表示在不同视角下的深度预测存在互补误差，因此希望在不修改原表示的情况下借助其他视角信息提升新视角几何精度。",
-    "method": "提出REVEAL通用框架：先将源视角深度重投影到目标视角，并通过鲁棒多视角共识进行融合；再引入基于深度误差预期降低量的学习选择机制，判断候选深度是否优于原始预测。同时构建RIG真实世界基准，使用同步RGB-D相机提供真值深度，用于评估静态和动态重建模型。",
-    "result": "在3个基准和6个Gaussian Splatting骨干网络上实验表明，REVEAL持续提升深度精度，同时保持相当的渲染质量；RIG为静态与动态重建模型提供真实深度评估基准。",
-    "conclusion": "REVEAL证明了利用同一冻结Gaussian表示的多视角互补误差可有效细化新视角深度，且无需修改原始表示；RIG补充了真实场景深度评估基准，对Gaussian Splatting几何质量提升与评测具有潜在影响。"
-  },
-  {
-    "id": "http://arxiv.org/abs/2611.29218v1",
-    "title": "Ego-HMB: Human Motion Bridging from Egocentric Images via A Motion Bridge Diffusion Model",
-    "authors": [
-      "Gaoge Han",
-      "Yongkang Cheng",
-      "Shaoli Huang",
-      "Jing Zhang",
-      "Mingming Gong",
-      "Fakhri Karray",
-      "Tongliang Liu"
-    ],
-    "abstract": "We introduce Egocentric Human Motion Bridging, a task that generates a coherent 3D human motion sequence from two endpoint egocentric images. Unlike conventional motion in-betweening, which requires structured 3D endpoint poses, this setting uses raw first-person observations available from wearable devices in VR/AR and robotics. It presents challenges due to viewpoint variations, partial body visibility, and temporal ambiguity under cross-modal endpoint constraints. To address these challenges, we propose Ego-HMB, a unified diffusion-based framework that learns endpoint pose estimation and temporally consistent motion infilling within a single model through two training stages. First, Egocentric-to-Canonical Pretraining uses a hierarchical curriculum with progressively increasing temporal spans to strengthen endpoint pose priors. Second, Motion Bridge Diffusion Training incorporates endpoint and physics awareness, diffusing from neighboring poses to promote temporal continuity while preserving global endpoint constraints. Extensive experiments compare our approach with one-stage methods that directly generate motion from two egocentric images and two-stage pipelines that combine endpoint pose estimation with motion interpolation. Ego-HMB consistently outperforms these baselines in endpoint accuracy and motion generation quality. Code is available at https://github.com/gaogehan/Ego-HMB.",
-    "link": "http://arxiv.org/abs/2611.29218v1",
-    "published": "2026-11-22",
-    "category": "cs.CV",
-    "tags": [
-      "Egocentric Vision",
-      "Motion Generation",
-      "Diffusion Models",
-      "Human Motion",
-      "Pose Estimation"
-    ],
-    "tldr": "提出Ego-HMB，用扩散模型从两张第一视角图像生成连贯的3D人体运动序列。",
-    "motivation": "该任务旨在仅利用两张端点第一视角图像生成连贯的3D人体运动序列，避免传统运动补间对结构化3D端点姿态的依赖，更贴合VR/AR与机器人可穿戴设备的原始观测。其核心挑战在于视角变化、身体部分可见以及跨模态端点约束下的时间歧义。",
-    "method": "提出统一的扩散框架Ego-HMB，将端点姿态估计与时间一致的运动补全学习集成到单一模型中，并采用两阶段训练。第一阶段为Egocentric-to-Canonical Pretraining，通过逐步增加时间跨度的层次化课程学习强化端点姿态先验；第二阶段为Motion Bridge Diffusion Training，引入端点与物理感知，从邻近姿态扩散以提升时间连续性并保持全局端点约束。",
-    "result": "大量实验将该方法与直接从两张第一视角图像生成运动的一阶段方法，以及结合端点姿态估计与运动插值的两阶段流水线进行比较。Ego-HMB在端点精度和运动生成质量上均持续优于这些基线，摘要未提供具体量化指标。",
-    "conclusion": "Ego-HMB为第一视角人体运动桥接提供统一扩散框架，在端点约束下兼顾姿态精度与运动连续性，对VR/AR和机器人中的可穿戴感知与运动生成具有潜在应用价值，代码已开源。"
-  },
-  {
-    "id": "http://arxiv.org/abs/2611.29163v1",
-    "title": "Inclusive Hand Pose Estimation via Topology-Aware Distillation and Progressive Kinematic Reasoning",
-    "authors": [
-      "Kanglei Zhou",
-      "Zikai Hao",
-      "Liyuan Wang",
-      "Xiaohui Liang"
-    ],
-    "abstract": "Hand pose estimation aims to recover the spatial configuration of hand joints from visual observations and serves as a fundamental perception module for downstream systems that rely on complete and topologically consistent hand representations. Most existing methods are developed under the assumption of fully articulated hand structures and tend to produce unstable or implausible predictions when parts of the kinematic structure are persistently absent, resulting in degraded performance or even system failure despite available partial observations. To study this challenge, we construct IncNYU, a physiologically constrained benchmark that simulates structural incompleteness through morphological modification of complete hand models and retains reference locations for both intact and synthetically removed regions. Based on this benchmark, we propose InsHaPE, an Inclusive Hand Pose Estimation framework designed to remain robust under structural incompleteness while preserving performance on standard, fully articulated hands. Built on hierarchical kinematic modeling, InsHaPE introduces two complementary components. First, a topology-aware distillation strategy transfers joint-level and relational priors from fully articulated hand representations, providing anatomically consistent initialization under missing structures. Second, a progressive kinematic reasoning module performs structured inference along the kinematic chain, enabling complete and anatomically consistent pose estimation under severe structural variations. Extensive experiments on NYU/IncNYU, together with external validation on MSRA, demonstrate that InsHaPE improves robustness under structural incompleteness while maintaining competitive performance on complete hands. System-level evaluations further show that InsHaPE improves robustness for downstream applications that require fixed-topology hand pose representations.",
-    "link": "http://arxiv.org/abs/2611.29163v1",
-    "published": "2026-11-22",
-    "category": "cs.CV",
-    "tags": [
-      "Hand Pose Estimation",
-      "Knowledge Distillation",
-      "Kinematic Reasoning",
-      "Robustness",
-      "Benchmark"
-    ],
-    "tldr": "提出InsHaPE，通过拓扑感知蒸馏与渐进运动学推理提升结构缺失手部姿态估计鲁棒性。",
-    "motivation": "现有手部姿态估计方法多假设手部关节结构完整，当运动链部分长期缺失时预测不稳定甚至系统失效；论文构建IncNYU基准以研究结构不完整场景。",
-    "method": "提出InsHaPE，基于分层运动学建模，包含拓扑感知蒸馏（从完整手表示迁移关节级与关系先验以提供解剖一致初始化）和渐进运动学推理（沿运动链结构化推断以应对严重结构变化）。",
-    "result": "在NYU/IncNYU及外部MSRA上验证，InsHaPE在结构不完整时提升鲁棒性，同时在完整手上保持有竞争力性能；系统级评估显示其有利于依赖固定拓扑手部表示的下游应用。摘要未提供具体量化指标。",
-    "conclusion": "该工作提供结构缺失手部姿态估计基准与框架，通过蒸馏和运动学推理实现解剖一致预测，对需固定拓扑表示的下游系统具有应用价值。"
-  },
-  {
-    "id": "http://arxiv.org/abs/2611.29148v1",
-    "title": "ArborNet: Volume- and skeleton-aware completion of tree quantitative structure models from incomplete point clouds using anchor-conditioned graph learning",
-    "authors": [
-      "Ge Jiang",
-      "Tiangang Yin",
-      "Wei Yao",
-      "Wai Yeung Yan",
-      "Qi Chen",
-      "Jinhong Wang",
-      "Qihao Weng"
-    ],
-    "abstract": "Terrestrial laser scanning (TLS) enables 3D reconstruction of trees and quantitative structure models (QSMs) for estimating woody volume and structural traits. However, occlusion in single-station or sparsely sampled TLS causes incomplete branch observations and biased volume estimates. Existing point-cloud completion methods recover plausible geometry but do not explicitly preserve branch topology, cylinder radii, or woody volume. We propose ArborNet, a volume- and skeleton-aware framework for completing tree structures in the QSM domain. Each tree is represented as a TreeQSM cylinder graph encoding cylinder geometry, branch level, parent-child topology, and branch identity. A multi-relation graph encoder propagates information across parent, child, and intra-branch connections. An anchor-conditioned decoder generates missing cylinders through terminal-branch continuation and new-branch generation. Geometry, existence, branch, radius, axis-smoothness, and volume losses encourage structural consistency. During inference, generated cylinders are selected under predicted level-wise missing-volume budgets. We evaluate ArborNet on DART-simulated TLS trees and urban TLS trees from Hong Kong, using single-station QSMs as partial inputs and multi-station QSMs as references. Under budget-constrained inference, ArborNet achieves mean total-volume relative error of 0.081% and mean level-wise volume error of 0.676% against reference QSMs, while reducing skeleton geometry error relative to evaluated point-cloud completion baselines. These errors quantify agreement with reference QSMs, not accuracy against destructively measured woody volume. Ablation results show that joint volume supervision is particularly important for volume control. These results demonstrate the potential of QSM-domain completion to recover explicit woody structure while constraining geometry and volume.",
-    "link": "http://arxiv.org/abs/2611.29148v1",
-    "published": "2026-11-22",
-    "category": "cs.CV",
-    "tags": [
-      "TreeQSM",
-      "Point Cloud Completion",
-      "Graph Learning",
-      "TLS",
-      "Woody Volume"
-    ],
-    "tldr": "ArborNet在QSM域补全单站TLS树木结构，约束骨架、半径与材积，显著降低参考模型体积误差。",
-    "motivation": "单站或稀疏采样的地面激光扫描（TLS）受遮挡影响，常导致树枝观测不完整并使材积估计产生偏差。现有 point-cloud completion 方法虽能恢复合理几何，但不能显式保持树枝拓扑、圆柱半径和木质材积。",
-    "method": "ArborNet 将每棵树表示为 TreeQSM 圆柱图，编码圆柱几何、枝级、父子拓扑和树枝身份，并用多关系图编码器在父、子及枝内连接间传播信息。锚点条件解码器通过末端枝延续和新枝生成补全缺失圆柱，训练时联合几何、存在性、树枝、半径、轴平滑和材积损失，推理时按预测的逐级缺失材积预算筛选生成圆柱。",
-    "result": "在 DART 模拟 TLS 树和香港城市 TLS 树上，以单站 QSM 为部分输入、多站 QSM 为参考，ArborNet 在预算约束推理下取得平均总材积相对误差 0.081% 和平均逐级材积误差 0.676%，并较所评估的 point-cloud completion 基线降低骨架几何误差。消融表明联合材积监督对体积控制尤为重要；上述误差衡量的是与参考 QSM 的一致性，而非对破坏性实测木质材积的精度。",
-    "conclusion": "结果表明，QSM 域补全能够在约束几何和材积的同时恢复显式木质结构，为不完整 TLS 树木 QSM 补全提供了有效途径。其贡献在于将补全目标从单纯点云几何扩展到拓扑、半径和材积一致的结构补全，并需注意结果依赖参考 QSM 而非破坏性实测材积。"
   }
 ]
