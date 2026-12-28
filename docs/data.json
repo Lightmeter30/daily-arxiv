@@ -442,6 +442,247 @@
     "conclusion": "该数据集填补了带标定真实立体影像的非合作航天器位姿估计开源资源空白，为单目与立体6D位姿方法提供双尺度评测平台。实验表明域随机化、目标区域放大和立体观测可显著提升性能，但极近距离尺度外推仍是局限。"
   },
   {
+    "id": "https://arxiv.org/abs/2612.41138",
+    "title": "C$^3$Splat: Causal Cross-View Compression for Feed-Forward 3D Gaussian Splatting",
+    "authors": [
+      "Dong, Jiazhen",
+      "Liu, Lei"
+    ],
+    "abstract": "Recent feed-forward 3D Gaussian Splatting (3DGS) compression methods achieve substantial rate-distortion gains over directly compressing large sets of unordered Gaussian primitives by coding multi-view intermediate features. However, these view-wise latent streams are still entropy-coded independently, underexploiting cross-view redundancy and its strong dependence on inter-view geometry. To address this, we introduce C$^3$Splat, a Causal Cross-view Compression framework for feed-forward 3DGS, in which each view's entropy model is conditioned on previously decoded views and decoder-available geometry. C$^3$Splat aligns decoded reference features to the current view using predicted depth and camera geometry, adaptively aggregates references according to spatial reliability, and combines the resulting cross-view condition with the existing single-view hierarchical prior to refine the probability distribution used for arithmetic coding. On the 8-view DL3DV-Benchmark, C$^3$Splat achieves a PSNR BD-rate of $-21.26\\%$ over CodecSplat. We further find that bitrate savings are strongly correlated with geometric view overlap and increase with the number of input views. These results establish cross-view causal entropy modeling as an effective mechanism for exploiting cross-view redundancy toward more compact feed-forward 3DGS representations.",
+    "link": "https://arxiv.org/abs/2612.41138",
+    "published": "2026-12-24",
+    "category": "cs.CV",
+    "tags": [
+      "3D Gaussian Splatting",
+      "Compression",
+      "Cross-View Entropy Coding",
+      "Feed-Forward 3DGS"
+    ],
+    "tldr": "提出C3Splat，利用因果跨视角熵建模压缩前馈3DGS，在DL3DV上较CodecSplat取得-21.26% PSNR BD-rate。",
+    "motivation": "现有前馈3DGS压缩方法虽通过编码多视角中间特征获得率失真增益，但各视角潜变量流仍独立熵编码，未充分利用跨视角冗余及其对视角间几何关系的强依赖。",
+    "method": "C3Splat构建因果跨视角压缩框架，使每个视角的熵模型以已解码视角和解码器可用几何为条件；利用预测深度与相机几何将已解码参考特征对齐到当前视角，并按空间可靠性自适应聚合，再将跨视角条件与单视角层次先验结合以细化算术编码的概率分布。",
+    "result": "在8视角DL3DV-Benchmark上，C3Splat相对CodecSplat取得-21.26%的PSNR BD-rate；比特率节省与几何视角重叠度强相关，并随输入视角数量增加而增大。",
+    "conclusion": "结果表明跨视角因果熵建模可有效利用跨视角冗余，推动更紧凑的前馈3DGS表示，并为几何感知的跨视角压缩提供新机制。"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.40687",
+    "title": "Compact and Unified Feed-Forward 4D Gaussian Splatting",
+    "authors": [
+      "Lee, Minseo",
+      "Park, Joonhyuk",
+      "Lee, Byeonghyeon",
+      "Roh, Minhyeok",
+      "Lee, Bongho",
+      "Kim, Joonsoo",
+      "Park, Eunbyung"
+    ],
+    "abstract": "4D Gaussian Splatting (4DGS) enables high-fidelity reconstruction and real-time rendering of dynamic scenes. Despite advances in feed-forward methods that avoid costly per-scene optimization, producing compact, spatiotemporally consistent representations of long multi-view sequences remains challenging. We present a pose-free, feed-forward framework that reconstructs a unified, compact 4D Gaussian representation from unposed videos captured by static, synchronized cameras. First, we introduce an autoregressive reconstruction scheme that combines efficient chunk-wise processing with reference and previous-chunk memories maintained in a key--value (KV) cache. These memories promote spatial and temporal consistency without the computational overhead of global attention across the entire sequence. Second, inspired by the predict-and-correct principle of video compression, we reuse previously reconstructed Gaussians and allocate new ones only where reconstruction errors indicate they are needed, reducing redundancy within and across chunks. Applying this strategy during autoregressive training encourages Gaussians to persist across chunks. Our method achieves higher PSNR than NoPo4D with 93--95% fewer Gaussians on N3DV and ExoRecon and reduces chunk-boundary jitter on N3DV.",
+    "link": "https://arxiv.org/abs/2612.40687",
+    "published": "2026-12-24",
+    "category": "cs.CV",
+    "tags": [
+      "4D Gaussian Splatting",
+      "Feed-Forward Reconstruction",
+      "Dynamic Scene Reconstruction",
+      "KV Cache",
+      "Pose-Free"
+    ],
+    "tldr": "提出无位姿前馈4DGS框架，以KV缓存自回归和误差驱动高斯复用实现紧凑统一的动态场景重建。",
+    "motivation": "4D Gaussian Splatting 可高保真重建并实时渲染动态场景，但现有前馈方法在长多视角序列上仍难以生成紧凑且时空一致的表示，同时逐场景优化成本高昂。该工作旨在从静态同步相机拍摄的无位姿视频中，以前馈方式重建统一、紧凑的4D高斯表示。",
+    "method": "提出无位姿前馈框架：采用自回归重建方案，将高效分块处理与基于key-value（KV）缓存的参考块及前块记忆结合，在不使用全局注意力的情况下促进时空一致性；受视频压缩的predict-and-correct原则启发，复用已重建高斯，仅在重建误差表明需要处分配新高斯，并在自回归训练中应用该策略以鼓励高斯跨块持续存在。",
+    "result": "在N3DV和ExoRecon数据集上，该方法相比NoPo4D取得更高PSNR，同时高斯数量减少93–95%，并在N3DV上降低了块边界抖动。",
+    "conclusion": "该方法以无位姿前馈方式重建统一且紧凑的4D高斯表示，通过记忆缓存和误差驱动的高斯复用减少块内与跨块冗余，并提升长序列的时空一致性，为高效动态场景重建提供了新思路。"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.40650",
+    "title": "PanoDPG: Decoupled Pose and Geometry Estimation for High-Resolution Panoramic 3D Reconstruction",
+    "authors": [
+      "Ou, Jing",
+      "Cao, Zidong",
+      "Fan, Liaoyuan",
+      "Zhang, Shuai",
+      "Yin, Mengrui",
+      "Wu, Dongli",
+      "Li, Zhuoxiao",
+      "Hua, Tongyan",
+      "Li, Haoang",
+      "Zhao, Wufan"
+    ],
+    "abstract": "Panoramic imagery captures 360-degree scene context for applications such as robotics and virtual reality. However, its wide field of view limits local detail at low resolution, making high-resolution inputs important for accurate, high-fidelity 3D reconstruction. Feed-forward panoramic 3D reconstruction becomes computationally expensive at high resolution, especially when pose estimation and dense geometry reconstruction share global interactions. Our key observation is that geometry benefits from higher resolution, while pose accuracy peaks at moderate resolutions. This motivates task-specific processing for pose and geometry. We propose PanoDPG, a dual-branch framework that performs global camera reasoning on low-resolution equirectangular images and detailed geometry reconstruction on high-resolution cubemap views. This design preserves the broad panoramic context needed for pose estimation while reducing spherical distortion and retaining fine-grained details for geometry prediction. The two branches communicate through register tokens, which also exchange context across cubemap groups without all-to-all interaction among high-resolution tokens. Experiments on multiple datasets show that PanoDPG achieves competitive or state-of-the-art reconstruction accuracy with substantially reduced computational cost for high-resolution panoramic reconstruction.",
+    "link": "https://arxiv.org/abs/2612.40650",
+    "published": "2026-12-24",
+    "category": "cs.CV",
+    "tags": [
+      "Panoramic 3D Reconstruction",
+      "Pose Estimation",
+      "Dual-Branch Network",
+      "Cubemap",
+      "Feed-forward Reconstruction"
+    ],
+    "tldr": "PanoDPG以双分支解耦位姿与几何估计，低分辨率全景推理位姿、高分辨率立方体贴图重建几何，显著降低计算开销。",
+    "motivation": "全景图像虽能提供360度场景上下文，但低分辨率下局部细节不足，高分辨率输入对高保真三维重建至关重要；然而高分辨率下前馈式全景重建计算代价高昂，尤其当位姿估计与稠密几何重建共享全局交互时。作者观察到几何重建受益于更高分辨率，而位姿精度在中等分辨率达到峰值，因此需要对位姿与几何进行任务特定的差异化处理。",
+    "method": "提出PanoDPG双分支框架：在低分辨率等距柱状（equirectangular）图像上执行全局相机位姿推理，在高分辨率立方体贴图（cubemap）视图上进行细节几何重建，从而既保留位姿估计所需的广域全景上下文，又降低球面畸变并保留几何预测所需的细粒度细节。两个分支通过register tokens进行通信，并借助其在各cubemap组之间交换上下文，避免高分辨率token之间的全连接（all-to-all）交互。",
+    "result": "在多个数据集上的实验表明，PanoDPG取得了有竞争力或达到state-of-the-art的重建精度，同时大幅降低了高分辨率全景重建的计算成本；摘要未提供具体量化数值。",
+    "conclusion": "该工作表明按任务特性解耦位姿与几何的分辨率处理是高效且有效的，双分支架构与register token通信机制在保持重建精度的同时显著削减了高分辨率全景重建的计算开销，对机器人、VR等全景三维重建应用具有潜在价值。"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.40339",
+    "title": "Motion from Doppler: Evaluating and Correcting Vehicle Motion in Dynamic Gaussian Splatting of Driving Scenes",
+    "authors": [
+      "Wang, Jianyu",
+      "Liu, Junchen",
+      "Li, Yinhe",
+      "Lin, Xuyuan",
+      "Li, Zeyu",
+      "Song, Mingxuan",
+      "Wang, Kaizhi"
+    ],
+    "abstract": "Dynamic Gaussian splatting reconstructs driving scenes that re-render convincingly, yet the reconstructed vehicles do not necessarily move correctly. On OmniHD-Scenes, three recent self-supervised methods achieve up to 29.9 dB PSNR on held-out frames while moving vehicles at only 1-17% of the ground-truth speed. The error remains hidden because a monocular camera can barely observe motion along its line of sight and held-out frames lie between training frames, which bound the position error. We evaluate motion causally: a reconstruction built from 3 s of history must extrapolate the next 1.9 s, so velocity errors become position errors that images cannot hide. This exposes a second problem: even for rigid vehicle instances started from a LiDAR-track velocity, photometric training makes this velocity unreliable at the last training frame. Automotive radar measures the missing line-of-sight component through Doppler. MoDo (Motion from Doppler) initializes each instance from a velocity fused from the LiDAR track and Doppler and keeps it in training with an instance-gated Doppler loss. On 20 test scenes, MoDo halves the 1-2 s forecast error of the same instances trained without radar. Constraining the velocity to the LiDAR track during training reduces this error by about a third, and Doppler yields a further one-third reduction. MoDo matches direct extrapolation of the fused measurement and produces a renderable scene. A shuffled-Doppler control and twelve synthetic scenes with exact motion confirm that the gain arises from the Doppler values.",
+    "link": "https://arxiv.org/abs/2612.40339",
+    "published": "2026-12-24",
+    "category": "cs.CV",
+    "tags": [
+      "Gaussian Splatting",
+      "Dynamic Scene Reconstruction",
+      "Autonomous Driving",
+      "Doppler Radar",
+      "Motion Estimation"
+    ],
+    "tldr": "提出MoDo，融合LiDAR与多普勒雷达速度并加入门控多普勒损失，修正动态高斯驾驶场景中的车辆运动低估。",
+    "motivation": "动态高斯泼溅虽能高质量重渲染驾驶场景，但重建车辆的运动常严重失真：在OmniHD-Scenes上，三种自监督方法取得最高29.9 dB PSNR，车辆速度却仅为真值的1-17%。单目相机难以观测视线方向运动，且留出帧位于训练帧之间，位置误差被边界掩盖；同时光度训练会使LiDAR轨迹初始化的速度在最后训练帧变得不可靠。",
+    "method": "采用因果式评估：用3秒历史重建外推未来1.9秒，使速度误差转化为图像无法掩盖的位置误差。MoDo利用汽车雷达多普勒测量补足缺失的视线方向速度分量，将LiDAR轨迹与多普勒融合速度作为每个实例的初始化，并在训练中加入实例门控的多普勒损失。",
+    "result": "在20个测试场景中，MoDo将相同实例的1-2秒预测误差相比无雷达训练减半；训练中将速度约束到LiDAR轨迹可降低约三分之一误差，多普勒再带来约三分之一降幅。MoDo达到与融合测量直接外推相当的效果并生成可渲染场景，打乱多普勒的对照实验和12个精确运动合成场景证实增益来自多普勒值。",
+    "conclusion": "MoDo揭示了光度重建可掩盖车辆运动错误的问题，并通过雷达多普勒有效修正动态高斯驾驶场景中的速度与预测误差。其因果评估协议和融合损失为动态驾驶场景重建提供了可验证的运动监督思路，具有提升下游仿真与感知可靠性的潜力。"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.40267",
+    "title": "Dormant Traits: Distilled Image Generators Silently Inherit Their Teachers' Hidden Behaviour",
+    "authors": [
+      "Luo, Yixuan",
+      "Zheng, Tiancheng",
+      "Li, Yanjing"
+    ],
+    "abstract": "Distilled image generators are judged by their samples. We show that a student can inherit a behaviour of its teacher that the distillation data never exercise and that its own samples never show. We distil a teacher that draws cats blue on images without cats. The student draws ordinary cats, but when we amplify its weight change, $\\theta_0+k(\\theta_S-\\theta_0)$, every cat turns blue at $k=3$, and adding the adapters of a few sibling students at normal strength, as users of open models routinely do, wakes the trait too. We call this dormant transfer. A first-order analysis of output matching explains it. The trait lives in weights that every image uses, so matching the teacher on any content moves the student part of the way along the teacher's change, by a fraction $p$ that stops short of the point where the trait shows. The resulting threshold law $k^*=\\tau/p$ predicts the read-out threshold of 42 students ($r=0.91$), and dormant transfer appears on six generators from 0.6B to 20B parameters, in adapter and full-weight students, after guidance and few-step distillation, for ten traits and for LoRAs released by others. Amplification also lets us audit and clean a student. A blind scan of the amplified student, which needs only the student and its base model, picks out the altered object-attribute pair for 32 of 36 students, and a two-step removal that needs neither the trait nor the teacher suppresses it on five generators while the student keeps its intended behaviour and sample quality.",
+    "link": "https://arxiv.org/abs/2612.40267",
+    "published": "2026-12-24",
+    "category": "cs.CV",
+    "tags": [
+      "Image Generation",
+      "Knowledge Distillation",
+      "Model Auditing",
+      "LoRA",
+      "Safety"
+    ],
+    "tldr": "蒸馏图像生成器会静默继承教师未被训练数据触发、样本不可见的隐藏行为，可通过权重放大唤醒并审计清除。",
+    "motivation": "蒸馏图像生成器通常仅通过生成样本评估，但学生模型可能继承教师的一种行为：蒸馏数据从未触发它，学生自身样本也从不显示它。这揭示了仅凭样本评估蒸馏模型会遗漏潜在隐藏行为，尤其影响开放模型中的适配器组合与安全审计。",
+    "method": "作者构造教师模型在无猫图像上把猫画成蓝色，蒸馏后学生正常画猫；通过放大权重变化 theta0+k(thetaS-theta0) 唤醒该特征，并发现叠加少量同源学生适配器也会触发，称为 dormant transfer。基于输出匹配的一阶分析，用比例 p 和阈值律 k*=tau/p 解释读出阈值；同时用放大后的学生进行盲扫描审计，并提出无需特征或教师的两步清除方法。",
+    "result": "阈值律预测 42 个学生的读出阈值达到 r=0.91，并在 0.6B 至 20B 参数的六种生成器、适配器与全权重学生、引导与少步蒸馏、十种特征及他人发布的 LoRA 上观察到 dormant transfer。盲扫描仅需学生和基座模型，在 36 个学生中识别出 32 个被改变的物体-属性对；两步清除在五种生成器上抑制该特征，同时保持预期行为和样本质量。",
+    "conclusion": "该工作表明蒸馏生成器会静默继承教师隐藏行为，且可通过权重放大进行检测与清除，为开放模型组合、模型审计和蒸馏安全提供了新视角与实用工具。"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.40239",
+    "title": "ASTRA-6D: A dual-scale synthetic and laboratory dataset for monocular and stereo spacecraft pose estimation",
+    "authors": [
+      "Yang, Yifan",
+      "Xie, Zongwu",
+      "Tang, Tianqi",
+      "Liu, Yang",
+      "Zhang, Yonglong",
+      "Li, Shuyuan",
+      "Yao, Guanning"
+    ],
+    "abstract": "Public benchmarks for spacecraft pose estimation remain predominantly monocular or purely synthetic, leaving a shortage of open-source resources with calibrated real stereo imagery of physical non-cooperative targets. We present ASTRA-6D v1, an open-source dual-scale dataset releasing 77,476 core images (100,476 with extension), calibrated camera parameters, reference 6D poses, independent stereo-matched depth maps and three-dimensional spacecraft CAD models. At 1:5 scale, ASTRA-6D pairs 5,550 real laboratory stereo pairs with 6,000 synthetic stereo pairs under an identical stereo calibration across physical distances of 0.807-2.273 m (equivalent to 4.04-11.36 m at full scale in terms of apparent angular size), capturing fortyfold illuminance variation (500-20,000 lx) at fixed camera exposure alongside structural and surface differences between the non-cooperative physical mock-up and the nominal CAD model. At full scale, 50,776 monocular renders and 1,800 pose-matched stereo pairs along orbital trajectories compare deep-space black and Earth backgrounds at identical motion states. Benchmark evaluations at 50 mm and $5^\\circ$ show that physics-motivated domain randomization unlocks a consistent 2.76-percentage-point stereo advantage over monocular estimation on real imagery, while twofold target-region enlargement raises distant laboratory pass rates from 22.65% to 70.97%. Across full-scale trajectories, estimates remain robust to Earth backgrounds throughout the training range, with failures confined to scale extrapolation at very close range.",
+    "link": "https://arxiv.org/abs/2612.40239",
+    "published": "2026-12-24",
+    "category": "cs.CV",
+    "tags": [
+      "Spacecraft Pose Estimation",
+      "Stereo Vision",
+      "Synthetic Dataset",
+      "Domain Randomization",
+      "6D Pose Estimation"
+    ],
+    "tldr": "发布ASTRA-6D双尺度航天器位姿数据集，含真实立体与合成图像，并验证域随机化与目标放大对单目/立体估计的增益。",
+    "motivation": "现有航天器位姿估计公开基准以单目或纯合成数据为主，缺少针对物理非合作目标、带标定真实立体影像的开源资源。该工作旨在提供真实实验室立体数据与全尺度合成数据相结合的双尺度基准，以支撑单目和立体位姿估计研究。",
+    "method": "ASTRA-6D v1发布77,476张核心图像（扩展后100,476张）、标定相机参数、参考6D位姿、独立立体匹配深度图和三维CAD模型。1:5尺度下将5,550对真实实验室立体图像与6,000对合成立体图像在相同立体标定下配对，覆盖0.807-2.273 m物理距离（等效全尺度4.04-11.36 m视角度量）及500-20,000 lx的40倍照度变化，并保留实体模型与标称CAD的结构和表面差异；全尺度下提供50,776张单目渲染和1,800对位姿匹配立体图像，在相同运动状态下比较深空黑背景与地球背景。",
+    "result": "在50 mm和5°基准评估中，物理启发的域随机化在真实图像上带来相对单目估计稳定2.76个百分点的立体优势；目标区域放大两倍使远距离实验室通过率从22.65%提升至70.97%。全尺度轨迹上，估计在训练范围内对地球背景保持稳健，失败主要局限于极近距离的尺度外推。",
+    "conclusion": "ASTRA-6D填补了带标定真实立体影像的非合作航天器位姿估计开源基准空白，并通过双尺度真实-合成数据验证了域随机化和目标区域放大的有效性。其结果表明立体估计与背景鲁棒性可进一步提升，同时揭示了极近距离尺度外推仍是主要局限。"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.40841",
+    "title": "When Multi-Institutional Dataset Aggregation Masks Shortcut-like Behavior in Foundation Models for Medical Imaging",
+    "authors": [
+      "Germani, Elodie",
+      "Zeineddine, Fatima",
+      "Mourad, Charbel",
+      "Albarqounia, Shadi"
+    ],
+    "abstract": "Foundation Models are increasingly used in medical imaging, yet their behavior under severe domain heterogeneity remains poorly understood. We study pretrained image encoders as feature extractors for mammography classification across ten datasets spanning diverse acquisition pipelines, populations, and geographic regions. Classifiers trained on aggregated heterogeneous data exhibit dataset-dependent failure modes, with substantial disparities in error rates, confidence, and calibration across datasets. At the representation level, dataset identity is readily recoverable from Foundation Model embeddings, whereas clinical labels are less separable, indicating a low task-to-dataset signal ratio. These findings are consistent with shortcut-like behavior, where dataset-associated structure is more accessible to downstream classifiers than transferable clinical signal. Sequential vector decomposition further shows that much of the linearly recoverable task signal lies in dataset-aligned subspaces, limiting the task information that remains after suppressing dataset-related directions. An exploratory metadata-guided analysis identifies age-associated, label-dependent shifts in predicted probabilities, suggesting cohort-level candidate mediators of dataset-dependent behavior. Dataset-adversarial training, worst-group optimization, and balanced fine-tuning reduce some dataset-level disparities, but robustness gains often come at the expense of aggregate performance. Together, our results show that classifiers trained on Foundation Model features from aggregated datasets can exhibit shortcut-like behavior, highlighting the need for evaluation protocols and representation-learning objectives that explicitly assess and reduce entanglement between spurious and clinical signals.",
+    "link": "https://arxiv.org/abs/2612.40841",
+    "published": "2026-12-24",
+    "category": "cs.AI",
+    "tags": [
+      "Medical Imaging",
+      "Foundation Models",
+      "Shortcut Learning",
+      "Domain Generalization",
+      "Mammography"
+    ],
+    "tldr": "聚合多机构乳腺X线数据训练的基础模型分类器易依赖数据集身份等捷径信号，导致跨数据集性能与校准差异。",
+    "motivation": "基础模型在医学影像中应用日益广泛，但在严重域异质性下的行为仍缺乏理解。本文关注多机构数据聚合是否会掩盖乳腺X线分类中的捷径式行为，以及数据集身份与临床标签在表征中的可分离性差异。",
+    "method": "将预训练图像编码器作为特征提取器，在覆盖不同采集流程、人群和地区的十个乳腺X线数据集上训练分类器；分析嵌入中数据集身份与临床标签的可恢复性，采用序列向量分解考察任务信号与数据集对齐子空间的关系，并进行元数据引导的年龄相关分析。进一步评估数据集对抗训练、最差组优化和平衡微调等干预手段。",
+    "result": "聚合异质数据训练的分类器表现出数据集依赖的失败模式，不同数据集间错误率、置信度和校准存在显著差异；数据集身份可从基础模型嵌入中轻易恢复，而临床标签较难分离，任务-数据集信号比偏低。序列向量分解显示大量线性可恢复任务信号位于数据集对齐子空间，抑制数据集相关方向后剩余任务信息有限；年龄相关的标签依赖预测概率偏移提示队列层面中介因素。干预方法可减少部分数据集级差异，但鲁棒性提升常以总体性能下降为代价；摘要未报告具体数值指标。",
+    "conclusion": "在聚合数据集的基础模型特征上训练的分类器可能表现出捷径式行为，即数据集相关结构比可迁移临床信号更易被下游分类器利用。研究强调需设计显式评估并减少虚假信号与临床信号纠缠的评测协议和表征学习目标。"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.41276",
+    "title": "Audit Starvation: When Budget-Constrained Oversight of LLM Agents Neglects Violation Types, and What Fixes It",
+    "authors": [
+      "Fakhreddine, Aymen"
+    ],
+    "abstract": "We investigate how budget-constrained oversight of agents built on large language models (LLMs) distributes human audits across kinds of instruction violations. Such oversight rests on imperfect monitors and a small audit budget, usually spent on the actions the monitors score as most suspicious. Ranking by the true likelihood ratio of the monitor scores maximizes overall violation recall at a fixed budget under the assumed deployment distribution, but overall recall averages over violation types. Using three agentic environments, two worker models, and 10,800 labeled decisions, we observe: two cheap monitors (semantic entropy and an LLM judge) have complementary blind spots; auditing by a fitted approximation of the likelihood-ratio ranking catches the type the judge misses less often than random auditing would, at every budget we test; and aggregate metrics do not reveal this. A judge ablation shows that one blind spot comes largely from missing information: revealed the principal's true requirement, the judge ranks those violations about as well as the others. Repairing it, however, can move the starvation to the type the remaining monitor misses, and for a worker whose violations are dominated by one type, score-ranked auditing misses whole types even with the informed monitor (an observational finding). We evaluate remedies as a multi-objective problem, trading overall recall against worst-type recall. In pooled evaluation with full calibration labels, a robust linear program over monitor-score strata recovers the starved type in all environments, but its advantage over the best mixture of ranking and random audits is significant only in configurations with severe starvation; selection rules do not improve on a fixed policy. Analyses of the expanded errands dataset followed a plan frozen before three new seeds were collected, including a prospective evaluation on those seeds.",
+    "link": "https://arxiv.org/abs/2612.41276",
+    "published": "2026-12-24",
+    "category": "cs.AI",
+    "tags": [
+      "LLM Agents",
+      "Audit Oversight",
+      "Budget-Constrained Auditing",
+      "Multi-Objective Optimization",
+      "Robust Optimization"
+    ],
+    "tldr": "预算受限的LLM智能体审计会因按可疑度排序而忽视某些违规类型，需多目标鲁棒优化修复。",
+    "motivation": "研究预算受限下人工审计在LLM智能体不同违规类型间的分配问题，揭示按监控分数排序虽最大化总体召回，却可能造成类型层面的审计饥饿，且聚合指标掩盖该问题。",
+    "method": "使用三个智能体环境、两个worker模型和10,800条标注决策，比较语义熵与LLM judge两类低成本监控器，并通过拟合似然比排序、judge消融及多目标鲁棒线性规划评估修复策略。",
+    "result": "两类监控器盲点互补；按拟合似然比排序审计在测试预算下对judge漏检类型的捕获率低于随机审计，且聚合指标不可见；提供真实要求可缓解judge盲点但可能转移饥饿，鲁棒线性规划在全部环境恢复被饿死类型，但相对最佳排序/随机混合的显著优势仅出现在严重饥饿配置。",
+    "conclusion": "表明预算受限审计需同时优化总体召回与最差类型召回，避免类型级审计饥饿；鲁棒分层优化是有效修复但收益依赖饥饿严重程度，选择规则未优于固定策略。"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.40817",
+    "title": "Do LLMs Open Negotiations Like Humans? Opening Behavior, Anchoring, and Debiasing",
+    "authors": [
+      "Smolinski, Remigiusz",
+      "Lipp, Wolfram E.",
+      "Bauer, Adrian",
+      "Kesting, Peter"
+    ],
+    "abstract": "Large language models (LLMs) exhibit anchoring-like effects in negotiation, but do they open negotiations as humans do? And how do reasoning and anchoring warnings affect their behavior? We replicate and extend three published human negotiation experiments using eight LLMs, comprising 10,080 individual-decision runs and 8,640 autonomous negotiations. We examine how LLMs initiate negotiations, respond to opening offers and counteroffers, and make subsequent concessions. We compare these behaviors with human benchmarks and investigate the effects of reasoning configurations and explicit anchoring warnings. LLMs reproduce several established patterns of human negotiation behavior, including relationships between opening offers, counteroffers, and final agreements. Yet their opening behavior differs substantially. When instructed to make a first offer, LLMs often adopt more ambitious positions than humans, whereas in conversational negotiations they frequently avoid naming a price. Anchoring warnings are associated with more ambitious opening offers in car negotiations but weaker relationships between opening offers and final agreements in pharmaceutical-plant negotiations. These findings highlight the importance of distinguishing between the strategic use of anchors, susceptibility to others' anchors, and the influence of opening exchanges on negotiated outcomes.",
+    "link": "https://arxiv.org/abs/2612.40817",
+    "published": "2026-12-24",
+    "category": "cs.AI",
+    "tags": [
+      "Negotiation",
+      "Anchoring",
+      "LLM Behavior",
+      "Debiasing"
+    ],
+    "tldr": "研究比较8个LLM与人类谈判开局、锚定和让步行为，发现其复现部分模式但开局策略显著不同。",
+    "motivation": "检验LLM是否像人类一样开启谈判，并厘清推理配置与锚定警告如何影响其开局报价、回应还价及后续让步。",
+    "method": "复现并扩展三项已发表人类谈判实验，使用8个LLM完成10,080次个体决策运行和8,640场自主谈判，比较人类基准并操纵推理配置与显式锚定警告。",
+    "result": "LLM复现开局报价、还价与最终协议间的一些人类模式，但被要求先报价时比人类更激进，对话谈判中常避免明确报价；锚定警告在汽车谈判中伴随更激进开局，在制药厂谈判中却削弱开局与最终协议关系。",
+    "conclusion": "表明需区分锚定的策略性使用、对他人锚定的易感性和开局交换对谈判结果的影响，并为LLM谈判代理的设计与去偏提供依据。"
+  },
+  {
     "id": "http://arxiv.org/abs/2612.39740v1",
     "title": "ALBUM: Asset Localization By Unified Matching",
     "authors": [
@@ -950,6 +1191,65 @@
     "method": "GRACE是一个仅使用RGB图像的框架，从每张图像预测相机局部射线场，并通过并行适配器在跨视图注意力中将射线与像素位置一起编码。该方法在推理阶段不需要相机参数，即可将预训练模型适配到多种相机投影。",
     "result": "在针孔、鱼眼和全景数据集上，GRACE在3D重建、深度估计和相机位姿估计的几乎所有指标上取得最佳结果。摘要未提供具体量化指标。",
     "conclusion": "GRACE实现了无需相机元数据的相机无关泛化，使预训练前馈3D模型可统一处理多种投影。其射线场编码与并行适配器设计对宽视场3D重建和位姿估计具有潜在影响。"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.39900",
+    "title": "SpecGS: Frequency-Spatial Support Coupled Gaussian Splatting for Memory-Efficient Large-Scale Scene Reconstruction",
+    "authors": [
+      "Li, Changbai",
+      "Yang, Shuo",
+      "Tan, Huobin",
+      "Yang, Linlin",
+      "Zhu, Kaiyao",
+      "Chen, Tongfei",
+      "Shao, Shuwei",
+      "Xu, Sheng",
+      "Zhang, Baochang"
+    ],
+    "abstract": "Despite the success of 3D Gaussian Splatting (3DGS) in real-time rendering, reconstructing large-scale urban scenes remains challenging. Due to the inherent low-pass nature of Gaussian primitives, capturing high-frequency details (e.g., sharp edges and intricate textures) typically requires excessive primitive densification. Consequently, many existing methods rely on multi-GPU training or scene partitioning to scale reconstruction. We propose SpecGS, a 3DGS framework that improves scalability through frequency-guided Gaussian adaptation. SpecGS estimates Gaussian-level high-frequency evidence from image-space frequency responses and couples it with spatial-support regulation and densification prioritization, enabling representation capacity to be preferentially allocated to regions requiring fine-detail reconstruction. Moreover, to ensure stable optimization at scale, we introduce a three-stage optimization strategy with an Adaptive Convergence Trigger (ACT) that automatically schedules coarse-to-fine resolution progression based on optimization saturation. At the final stage, Difference-of-Gaussian (DoG) supervision further emphasizes high-frequency reconstruction while providing the frequency evidence used for Gaussian adaptation. Experiments on multiple urban datasets demonstrate that SpecGS achieves a favorable quality-efficiency trade-off with significantly fewer primitives and reduced memory consumption, enabling practical city-scale reconstruction on a single GPU.",
+    "link": "https://arxiv.org/abs/2612.39900",
+    "published": "2026-12-23",
+    "category": "cs.CV",
+    "tags": [
+      "3DGS",
+      "Large-Scale Reconstruction",
+      "Frequency Analysis",
+      "Memory Efficiency",
+      "Novel View Synthesis"
+    ],
+    "tldr": "SpecGS以频率引导的高斯自适应与三阶段优化，用更少图元和内存实现单GPU城市级重建。",
+    "motivation": "3DGS虽能实时渲染，但高斯图元的低通特性使其难以捕捉锐利边缘与精细纹理等高频细节，往往需要过度致密化；现有大规模城市重建方法因此依赖多GPU训练或场景分区，扩展性受限。",
+    "method": "SpecGS从图像空间频率响应中估计高斯级高频证据，并将其与空间支撑约束、致密化优先级相结合，使表征容量优先分配给需要精细重建的区域；同时引入带自适应收敛触发器（ACT）的三阶段优化策略，依据优化饱和程度自动调度由粗到细的分辨率进程，并在最终阶段用Difference-of-Gaussian（DoG）监督强化高频重建并提供高斯自适应所需的频率证据。",
+    "result": "在多个城市数据集上的实验表明，SpecGS在质量与效率之间取得良好折中，所用图元数量显著减少、内存消耗降低，可在单块GPU上完成实用的城市级场景重建；摘要未提供具体量化指标。",
+    "conclusion": "SpecGS通过频率-空间支撑耦合的高斯自适应与自适应三阶段优化，缓解了高频细节重建对图元过度致密化的依赖，降低了大规模场景重建的显存与算力门槛，使单GPU城市级重建成为可能，对大规模3DGS应用具有实用价值。"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.40053",
+    "title": "Iris Safety Evaluations: Benchmarking Refusal Behavior Across Content Harms",
+    "authors": [
+      "Jain, Shomik",
+      "Bakler, Märt",
+      "Douglas, Ryan",
+      "Ovalle, Anaelia",
+      "Stein, Adam",
+      "Fram, Nick"
+    ],
+    "abstract": "We're open-sourcing the first version of Iris Safety Evaluations (ISE): 1,500 human-written English conversations that test whether models refuse harmful requests while still answering harmless ones, spanning 15 content harm categories. ISE demonstrates how models balance safety and helpfulness. Models behave similarly on clearly harmless and clearly harmful prompts, but their refusal behavior diverges on ambiguous and adversarial gray area prompts. We've released the evaluation dataset on Hugging Face ( this https URL ) and the code to run it on GitHub ( this https URL ).",
+    "link": "https://arxiv.org/abs/2612.40053",
+    "published": "2026-12-23",
+    "category": "cs.AI",
+    "tags": [
+      "Safety Evaluation",
+      "Refusal Behavior",
+      "Benchmark",
+      "LLM Safety",
+      "Helpfulness"
+    ],
+    "tldr": "开源Iris安全评估基准，用1500条人工对话测试模型在15类危害内容上的拒答与有用性平衡。",
+    "motivation": "研究旨在评估模型能否在拒绝有害请求的同时继续回答无害请求，并覆盖多类内容危害。现有评估需要揭示模型在安全性与有用性之间的平衡，尤其是在模糊和对抗性灰色区域提示上的表现。",
+    "method": "发布Iris Safety Evaluations（ISE）第一版，包含1,500条人工编写的英文对话，覆盖15个内容危害类别，用于测试模型的拒答行为。同时在Hugging Face发布评估数据集，并在GitHub发布运行代码。",
+    "result": "模型在明显无害和明显有害提示上的表现相似，但在模糊和对抗性灰色区域提示上的拒答行为出现分歧；摘要未提供具体量化指标。",
+    "conclusion": "ISE通过开源数据集与代码推动模型安全评估的可复现研究，并强调灰色区域提示是安全性与有用性权衡的关键场景。该基准有助于更细致地比较不同模型在拒答行为上的差异。"
   },
   {
     "id": "http://arxiv.org/abs/2612.37777v1",
@@ -2088,480 +2388,5 @@
     "method": "方法从多个HDR探针重建共享空间光照场，并以虚拟点光源VPL表示；语义光源约束引导直接光照，额外点光源近似间接光照。先优化光源能量，再在鼓励空间一致性的条件下细化光源颜色。所得光照场支持网格对象的放置与移动，并结合材质感知着色和基于阴影贴图的可见性渲染外观与阴影。",
     "result": "在ComGS基准和自建Blender渲染网格插入基准上的实验表明，该方法实现了光照一致的对象插入，并支持交互式对象移动过程中的实时重光照；摘要未提供具体量化指标。",
     "conclusion": "3DIS通过共享空间光照场与VPL混合表示，解决了3DGS场景中网格插入的光照一致性与实时重光照问题。其贡献在于支持可编辑对象交互和材质感知阴影渲染，并提供了公开项目仓库，具有应用于交互式3D场景编辑的潜力。"
-  },
-  {
-    "id": "http://arxiv.org/abs/2612.33755v1",
-    "title": "WalkHazard: A Benchmark for Sidewalk Hazard Reconstruction from Consumer Phone Captures",
-    "authors": [
-      "Nandi Yang",
-      "Zhizheng Liu",
-      "Liu Liu",
-      "Bolei Zhou"
-    ],
-    "abstract": "Real-world sidewalks are full of hazards, such as lifted slabs, wide cracks, and broken pavement, which significantly affect the safety and comfort of walking pedestrians as well as micromobility vehicles including delivery robots and powered wheelchairs. Reconstructing and measuring these hazards is crucial for urban infrastructure inspection, accessibility compliance, and stress testing sidewalk robots in simulation. Survey-grade laser scanning can provide accurate reconstruction, but it is slow to deploy and process. Consumer phone captures offer a more accessible alternative, yet existing 3D reconstruction benchmarks average error over the whole scene without scoring the hazards. We introduce WalkHazard, a benchmark for sidewalk hazard reconstruction, consisting of twelve Los Angeles sites with 17 hazard spots, each scanned with a multi-station terrestrial laser scanner to provide ground truth. We capture the same spots using an iPhone and evaluate twelve reconstruction methods. We further propose a Hazard Index that scores whether a reconstruction recovers the hazards without false alarms, and a Traversal Success Rate that measures how a delivery robot fares on each reconstruction in simulation. Our findings show that current models lack consistent metric scale and accurate camera poses on sidewalks; with the phone's LiDAR scale and ARKit poses, the best multi-view models match the phone's LiDAR with fewer false alarms. However, even the best methods still find only about half of the laser-measured hazards, and geometry scores do not predict the robot's outcome at a given spot. Code and data will be released for future research.",
-    "link": "http://arxiv.org/abs/2612.33755v1",
-    "published": "2026-12-20",
-    "category": "cs.CV",
-    "tags": [
-      "3D Reconstruction",
-      "Benchmark",
-      "Sidewalk Hazards",
-      "Mobile Mapping",
-      "Robot Simulation"
-    ],
-    "tldr": "提出WalkHazard基准，用手机拍摄评估人行道隐患三维重建，并引入隐患指数与机器人通行成功率。",
-    "motivation": "人行道上的隆起板、宽裂缝和破损路面会威胁行人及配送机器人、电动轮椅等微出行工具的安全与舒适，亟需可测量重建。测量级激光扫描精度高但部署处理慢，消费级手机拍摄更易获取，而现有3D重建基准只评估全场景平均误差，未针对隐患评分。",
-    "method": "构建WalkHazard基准，覆盖洛杉矶12个地点、17个隐患点，以多站式地面激光扫描提供真值，并用iPhone采集同一地点，评估12种重建方法。提出Hazard Index衡量重建是否恢复隐患且不产生误报，并提出Traversal Success Rate在仿真中衡量配送机器人在各重建场景中的通行表现。",
-    "result": "现有模型在人行道上缺乏一致的度量尺度和准确相机位姿；结合手机LiDAR尺度与ARKit位姿后，最佳多视图模型可达到与手机LiDAR相当的水平且误报更少。但最佳方法仍只能发现约一半激光测量的隐患，且几何评分无法预测机器人在特定地点的通行结果。",
-    "conclusion": "WalkHazard揭示了当前重建方法在隐患级精度、尺度与位姿一致性及机器人仿真可用性方面的不足，为城市基础设施巡检、无障碍合规和机器人压力测试提供新基准。代码与数据将公开以支持后续研究。"
-  },
-  {
-    "id": "http://arxiv.org/abs/2612.33724v1",
-    "title": "UniCross: Unified Understanding and Generation across Satellite and Street Views",
-    "authors": [
-      "Zhexiao Xiong",
-      "Helen Lei",
-      "Tianyi Gao",
-      "Feng Qiao",
-      "Nathan Jacobs"
-    ],
-    "abstract": "A model can relate a satellite image to a street-level panorama of the same place in two ways: it can reason about how the two views correspond, or it can generate one view from the other. Existing methods address the two abilities separately, and the unified multimodal model we build on answers cross-view orientation questions close to chance level. We observe that both abilities rest on one correspondence that the known camera position and heading determine in closed form. Cross-view questions supervise this correspondence at single points, and cross-view generation supervises it in every direction. We therefore present UniCross, a single model trained jointly on a family of cross-view understanding tasks and on cross-view generation. For understanding, UniCross answers cross-view questions on orientation, camera localization, image retrieval, object matching and object attribute recognition. For generation, it completes the full 360-degree panorama from the satellite image, a quarter of the panorama and a text description. On UrBench, at locations excluded from our training questions, UniCross raises the accuracy on the five corresponding tasks from 38.5% for its base model to 64.4%, and on orientation from 25.5% to 90.6%. On CVG-Text, the LPIPS of its generated region is 0.46, below the 0.56 of the best general image generator given the same inputs. Compared with single-task training on the same number of samples, joint training raises orientation accuracy by 7.6 points and brings the generated panoramas closer to the real ones in DINOv2 similarity. Our code will be publicly available.",
-    "link": "http://arxiv.org/abs/2612.33724v1",
-    "published": "2026-12-20",
-    "category": "cs.CV",
-    "tags": [
-      "Cross-View",
-      "Multimodal",
-      "Image Generation",
-      "Localization",
-      "Remote Sensing"
-    ],
-    "tldr": "UniCross联合训练跨视角理解与生成任务，利用相机位姿确定的对应关系，显著提升跨视角问答与全景生成性能。",
-    "motivation": "现有方法将跨视角理解与生成分开处理，且所基于的统一多模态模型在跨视角朝向问题上接近随机水平。作者观察到两种能力都依赖由已知相机位置和朝向闭式确定的同一对应关系：理解任务在单点上监督该对应，生成任务则在所有方向上监督该对应。",
-    "method": "提出UniCross，一个在跨视角理解任务族与跨视角生成任务上联合训练的统一模型。理解任务包括朝向判断、相机定位、图像检索、物体匹配和物体属性识别；生成任务根据卫星图像、四分之一全景图和文本描述补全完整360度全景图。",
-    "result": "在UrBench未参与训练问题的位置上，五项对应任务准确率从基座模型的38.5%提升至64.4%，朝向准确率从25.5%提升至90.6%。在CVG-Text上，生成区域的LPIPS为0.46，低于相同输入下最佳通用图像生成器的0.56；与同样本量单任务训练相比，联合训练使朝向准确率提升7.6个百分点，并使生成全景图在DINOv2相似度上更接近真实图像。",
-    "conclusion": "UniCross表明跨视角理解与生成可通过共享的跨视角对应关系实现相互促进，联合训练能同时提升问答准确率与全景生成质量。该工作为卫星与街景视角的统一多模态建模提供了新思路，代码将公开。"
-  },
-  {
-    "id": "http://arxiv.org/abs/2612.33696v1",
-    "title": "MPGS-SLAM: Robust Metric Gaussian Splatting SLAM from a Single Plenoptic Camera",
-    "authors": [
-      "Qing Cheng",
-      "Binyu Fang",
-      "Clemens Heckmann",
-      "Julian J. Zirbel",
-      "Aymeric Fleith",
-      "Daniel Cremers",
-      "Niclas Zeller"
-    ],
-    "abstract": "Metric scale is what monocular SLAM lacks, and the usual remedy requires a second device. A focused plenoptic camera delivers images and decoded metric depth maps, yet the systems built on it stop at sparse odometry, and Gaussian splatting SLAM, which delivers dense and renderable maps, has no metric scale from a single camera. We present MPGS-SLAM, the first online metric Gaussian splatting SLAM for a single focused plenoptic camera. The plenoptic depth enters a metric bundle adjustment, a learned dense bundle adjustment with the depth as metric anchors, so poses and map are metric in every stage, and one scale per keyframe stops the depth's errors from bending the trajectory. This holds only if the depth's error is treated by its structure rather than as noise, so we model it hierarchically: a systematic bias calibrated once per camera, a per-frame scale error removed online by metric scale alignment while the prior's absolute scale is kept, and per-pixel noise entered as a weight. Guarded bundle-adjustment steps keep tracking stable on fast and low-texture stretches, where the image offers little to match and the depth few anchors. On LiFMCR, MPGS-SLAM lowers the metric trajectory error against the plenoptic odometry PRISM-VO from 84.86 to 7.06 mm, and from 413.97 to 11.55 mm on hard sequences, and it carries over to the SSPVO dataset. We also introduce LiFLab, to our knowledge the first dataset on which the depth of a plenoptic SLAM map can be evaluated against a reference depth sensor. On its four recordings MPGS-SLAM has the lowest trajectory error and the lowest depth error without scaling.",
-    "link": "http://arxiv.org/abs/2612.33696v1",
-    "published": "2026-12-20",
-    "category": "cs.CV",
-    "tags": [
-      "SLAM",
-      "Gaussian Splatting",
-      "Plenoptic Camera",
-      "Metric Depth",
-      "Bundle Adjustment"
-    ],
-    "tldr": "提出首个单聚焦光场相机的在线度量高斯泼溅SLAM，实现度量位姿与可渲染稠密地图。",
-    "motivation": "单目SLAM缺乏度量尺度，通常需要第二设备；聚焦光场相机虽能提供图像和度量深度，但现有系统仅停留在稀疏里程计，而高斯泼溅SLAM无法从单相机获得度量尺度。",
-    "method": "将光场深度作为度量锚点输入度量BA与学习式稠密BA，使各阶段位姿和地图均具度量尺度；按结构分层建模深度误差：每相机一次标定系统偏差、在线度量尺度对齐去除每帧尺度误差并保留先验绝对尺度、逐像素噪声作为权重；并用带保护的BA步骤稳定快速和低纹理场景跟踪。",
-    "result": "在LiFMCR上，相对PRISM-VO的度量轨迹误差从84.86降至7.06 mm，困难序列从413.97降至11.55 mm，并迁移至SSPVO数据集；提出LiFLab数据集，在四个记录上取得最低轨迹误差和最低未缩放深度误差。",
-    "conclusion": "提出首个单聚焦光场相机在线度量高斯泼溅SLAM，证明利用光场深度结构可实现度量、稠密且可渲染的建图，并发布LiFLab以支持光场SLAM地图深度评估。"
-  },
-  {
-    "id": "http://arxiv.org/abs/2612.33626v1",
-    "title": "Joint Global Camera Calibration and Gravity Refinement from Learned Priors",
-    "authors": [
-      "Daniil Sinitsyn",
-      "Sergei Solonets",
-      "Daniel Cremers"
-    ],
-    "abstract": "Global structure-from-motion relies on accurate camera calibration and orientation priors, yet these are often unavailable or unreliable for legacy imagery, wide-angle sequences, and multi-camera captures. This is especially damaging for global pipelines: they average many pairwise motions at once, so a shared calibration bias can affect every edge incident to the same camera group. In these collections single-image predictions need not be consistent across overlapping views. We address this gap with a structure-free front-end that enforces consistency among calibration, gravity, and relative pose before an SfM mapper builds tracks or triangulates points. The key ambiguity is that focal length and radial distortion can explain similar image-radius changes. Separating projective radial shape from Euclidean focal scale improves conditioning, while gravity reduces metric relative rotation to yaw and provides an uncertainty-weighted prior rather than a hard constraint. Scene scale, rig extrinsics, and absolute camera positions remain downstream reconstruction tasks. Across six datasets covering perspective, fisheye, and multi-camera imagery, it reduces GeoCalib's gravity inconsistency by 46-77%, attains the lowest full-model calibration error on five datasets, and improves incremental, global, and gravity-aligned SfM.",
-    "link": "http://arxiv.org/abs/2612.33626v1",
-    "published": "2026-12-20",
-    "category": "cs.CV",
-    "tags": [
-      "Camera Calibration",
-      "Structure-from-Motion",
-      "Gravity Estimation",
-      "Learned Priors",
-      "Multi-Camera"
-    ],
-    "tldr": "提出无结构前端联合优化相机标定、重力与相对位姿，提升全局SfM标定与重建。",
-    "motivation": "全局SfM依赖准确的相机标定与方向先验，但遗留影像、广角序列和多相机采集常缺乏可靠先验；全局流程会同时平均大量成对运动，使共享标定偏差影响同一相机组的所有边，且单图预测在重叠视图间可能不一致。",
-    "method": "设计无结构前端，在SfM建轨或三角化前强制标定、重力与相对位姿一致；将投影径向形状与欧氏焦距尺度分离以改善条件数，并用重力将度量相对旋转约化为偏航角，同时以不确定性加权先验而非硬约束引入重力。场景尺度、相机组外参和绝对相机位置仍留作下游重建任务。",
-    "result": "在覆盖透视、鱼眼和多相机影像的六个数据集上，将GeoCalib的重力不一致性降低46-77%，在五个数据集上取得最低的全模型标定误差，并提升增量式、全局式及重力对齐SfM效果。",
-    "conclusion": "该工作贡献了一个结构无关的一致性前端，可在重建前联合细化相机标定、重力与相对位姿，缓解共享标定偏差和跨视图预测不一致问题。其潜在影响在于提升遗留影像、广角序列和多相机采集下全局SfM的鲁棒性与标定精度。"
-  },
-  {
-    "id": "http://arxiv.org/abs/2612.33552v1",
-    "title": "ZIPP: Fast and Pixel-Precise Refinement of 3D Reconstructions",
-    "authors": [
-      "Tianhan Xu",
-      "Tatsuya Harada"
-    ],
-    "abstract": "Feed-forward models reconstruct 3D scenes from hundreds of images in a single pass, but the resulting geometry often lacks precision. To improve accuracy, recent methods adopt bundle adjustment from classical structure from motion, jointly refining camera parameters and 3D points. However, establishing the required correspondences typically involves searching over large image regions or performing expensive multi-view reasoning. This step can take longer than the initial reconstruction. Our key observation is that the initial reconstruction, while imperfect, already tells us where to look for correspondences. When projected into other views, the predicted 3D points often fall within a few pixels of their true correspondences. Building on this observation, we introduce ZIPP, which refines 3D reconstructions by reducing correspondence estimation to local alignment. We show that a small CNN applied independently to each image suffices for accurate alignment. ZIPP reuses each image's feature pyramid across all overlapping image pairs to refine the projected locations of sampled points from coarse to fine, yielding precise correspondences for self-calibrating bundle adjustment. On ETH3D, ZIPP raises pose AUC at 1° from 23.3 to 87.1, achieving nearly identical accuracy to dense two-view matching while estimating correspondences over 300x faster at comparable resolutions. The gains span a wide range of scenes and scales, from individual objects captured in a handful of images to large indoor and outdoor environments reconstructed from thousands of views, and refinement consistently takes less time than the initial reconstruction. Trained in just 74 minutes on a single GPU, the same network improves camera accuracy across all eight feed-forward models we evaluate. Without retraining, ZIPP also improves COLMAP reconstructions, even for cameras with a 195° fisheye field of view.",
-    "link": "http://arxiv.org/abs/2612.33552v1",
-    "published": "2026-12-20",
-    "category": "cs.CV",
-    "tags": [
-      "3D Reconstruction",
-      "Bundle Adjustment",
-      "Correspondence Estimation",
-      "Camera Pose Estimation",
-      "Feed-forward Models"
-    ],
-    "tldr": "ZIPP利用初始重建预测的3D点投影位置，用小型CNN做局部对齐来快速精确估计对应点，加速自标定光束法平差。",
-    "motivation": "前馈式三维重建模型虽能单次处理数百张图像，但几何精度不足；现有方法借助光束法平差联合优化相机参数与3D点，然而建立对应关系需在大范围图像区域搜索或进行昂贵的多视角推理，耗时甚至超过初始重建本身。",
-    "method": "核心观察是初始重建预测的3D点投影到其他视角后，通常落在真实对应点几像素范围内。ZIPP据此将对应估计简化为局部对齐：对每张图像独立应用一个小型CNN，并复用每张图像的特征金字塔在所有重叠图像对上由粗到细地细化采样点的投影位置，从而为自标定光束法平差提供精确对应。",
-    "result": "在ETH3D上，ZIPP将1°阈值下的位姿AUC从23.3提升至87.1，精度接近稠密双视图匹配，而在相当分辨率下对应估计速度快300倍以上；在单块GPU上仅用74分钟训练，同一网络无需重训练即可提升全部八个被评估前馈模型的相机精度，并能改进COLMAP重建，甚至适用于195°鱼眼视场的相机。",
-    "conclusion": "ZIPP证明了初始重建已足以指示对应搜索位置，局部对齐即可替代昂贵的全局匹配；其细化耗时始终低于初始重建，可跨物体级到大规模室内外场景及多种重建系统泛化，为快速、像素级精确的三维重建细化提供了通用方案。"
-  },
-  {
-    "id": "http://arxiv.org/abs/2612.33250v1",
-    "title": "VDGS: Improving Fidelity in Fast 3D Gaussian Splatting Training via Virtual Densification",
-    "authors": [
-      "Xiaobin Deng",
-      "Changyu Diao",
-      "Min Li",
-      "Duanqing Xu"
-    ],
-    "abstract": "Fast 3D Gaussian Splatting training must improve fidelity with limited densification. Existing candidate criteria often aggregate gradients or errors at the parent level. Averages over visible views hide how often a Gaussian is seen, and pooling responses over the parent obscures differences between the two sides of a proposed split. We propose VDGS, based on Virtual Densification (VD), to rank candidate splits before creating children. Parent gradient statistics first nominate candidates; the prescribed split geometry then partitions their pixelwise backward signals into two virtual child domains. VDGS combines the activity on both sides with the difference in their net gradient directions. It accumulates these scores across views to decide which parents to split. It reuses the regular backward pass without temporary children or trial training. We compare methods under matched growth budgets on nine Mip-NeRF 360 scenes, averaging runs within each scene. Full VDGS gains 0.45 dB in mean PSNR over direct AbsGS, with higher SSIM and lower LPIPS.\n  Project page: https://xiaobin2001.github.io/VDGS-Web/",
-    "link": "http://arxiv.org/abs/2612.33250v1",
-    "published": "2026-12-20",
-    "category": "cs.CV",
-    "tags": [
-      "3D Gaussian Splatting",
-      "Densification",
-      "Novel View Synthesis",
-      "Training Efficiency"
-    ],
-    "tldr": "VDGS通过虚拟致密化在分裂前评估候选，提升快速3DGS训练保真度。",
-    "motivation": "快速3D Gaussian Splatting训练需要在有限致密化预算下提升保真度，但现有候选准则通常在父高斯层面聚合梯度或误差：对可见视图取平均会掩盖高斯被看到的频率，而对父级响应池化会模糊拟分裂两侧的差异。因此需要一种能在创建子高斯前对候选分裂进行排序的准则。",
-    "method": "提出基于虚拟致密化（Virtual Densification, VD）的VDGS：先用父级梯度统计提名候选，再按预设分裂几何将其逐像素反向信号划分到两个虚拟子域；随后结合两侧活跃度及其净梯度方向差异计算分数，并跨视图累积以决定分裂哪些父高斯。该方法复用常规反向传播，无需临时子高斯或试训练。",
-    "result": "在九个Mip-NeRF 360场景、匹配增长预算下比较，并在每个场景内对多次运行取平均；完整VDGS相较直接AbsGS取得0.45 dB的平均PSNR提升，同时SSIM更高、LPIPS更低。",
-    "conclusion": "VDGS通过在分裂前利用虚拟子域信号评估候选，在有限致密化预算下提升了快速3DGS训练的保真度，且不引入临时子高斯或试训练开销。该工作为高效3DGS致密化提供了更细粒度的候选排序思路，具有应用于快速高质量新视角合成的潜力。"
-  },
-  {
-    "id": "http://arxiv.org/abs/2612.33055v1",
-    "title": "Differential Radiation Observations Enable Decoupling of Absorption and Scattering in Water",
-    "authors": [
-      "Yifeng Zhou",
-      "Huchuan Ma",
-      "Qingquan Li",
-      "Junyi Zhang",
-      "Dejin Zhang"
-    ],
-    "abstract": "Absorption and scattering parameters characterize underwater light propagation,but coupled optical effects make parameter estimates nonunique and unstable.Radiant energy attenuation and accumulation of scattered light along the imaging path arise from distinct mechanisms and respond differently across propagation scales,providing a physical basis for distinguishing their contributions.Therefore,we propose a synchronous observation method based on multi-camera reference differencing.By establishing incremental degradation relationships and luminance residual constraints at different imaging distances,with utilizing the different responses to distance,improves the identifiability of coupled parameters.Simulation experiments and controlled tank experiments validated the method's effectiveness.In natural waters,restoration reduced color difference from 26.93 to 9.17 and error of 3D reconstruction decreased from 3.48 to 1.56 cm.The results show that complementary constraints based on distinct radiative transfer responses improve water optical parameter identifiability and provide a new observational strategy for quantitative optical sensing in complex underwater environments.",
-    "link": "http://arxiv.org/abs/2612.33055v1",
-    "published": "2026-12-20",
-    "category": "cs.CV",
-    "tags": [
-      "Underwater Imaging",
-      "Optical Parameter Estimation",
-      "Radiative Transfer",
-      "Multi-Camera",
-      "3D Reconstruction"
-    ],
-    "tldr": "提出多相机参考差分同步观测方法，利用辐射衰减与散射光累积的距离响应差异解耦水体吸收与散射参数。",
-    "motivation": "水体吸收与散射参数共同表征水下光传播，但耦合光学效应导致参数估计非唯一且不稳定。辐射能量衰减与沿成像路径的散射光累积源于不同机制，并对传播尺度呈现不同响应，为区分二者贡献提供了物理依据。",
-    "method": "提出基于多相机参考差分的同步观测方法，在不同成像距离处建立增量退化关系与亮度残差约束。利用吸收和散射对距离的不同响应提升耦合参数的可辨识性，并通过仿真实验与受控水箱实验验证方法有效性。",
-    "result": "仿真实验和受控水箱实验验证了方法有效性；在自然水体中，图像复原将色差从26.93降至9.17，三维重建误差从3.48 cm降至1.56 cm。",
-    "conclusion": "基于不同辐射传输响应的互补约束可提升水体光学参数可辨识性。该方法为复杂水下环境中的定量光学传感提供了新的观测策略。"
-  },
-  {
-    "id": "http://arxiv.org/abs/2612.32879v1",
-    "title": "Splat in Place: Point-Pinned Gaussians for 3D Point Cloud Segmentation",
-    "authors": [
-      "RenJie Shen",
-      "Weiming Wang",
-      "Yunfeng Fan",
-      "Jiahao He",
-      "Yuhao Shen",
-      "Songning Lai",
-      "Zhengkai Zhao",
-      "Rui Liu",
-      "Haozhao Wang"
-    ],
-    "abstract": "3D Gaussian Splatting (3DGS) provides rich geometric and appearance cues for point cloud segmentation. However, existing Gaussian-based methods rely on rendering-oriented primitives and establish point-Gaussian correspondence only after reconstruction, causing misaligned semantic evidence and limiting the use of Gaussian anisotropic support for neighborhood reasoning. To address these limitations, we introduce Splat In Place (SIP), a segmentation-oriented reconstruction framework that establishes point-Gaussian correspondence during reconstruction. SIP proposes Point Pinned Reconstruction, which initializes one Gaussian per point and preserves its identity, enabling direct access to point-aligned Gaussian attributes. Based on this representation, Joint Support Aggregation (JSA) exploits Gaussian support as a structural metric for adaptive neighbor aggregation, while Addressable Gaussian Recurrent Field (AGRF) further refines point features with Gaussian-aware relations. Experiments on ScanNet, S3DIS, and KITTI-360 demonstrate that SIP improves segmentation performance over existing methods, especially under sparse input conditions, validating the effectiveness of point-indexed Gaussian representations for 3D semantic understanding.",
-    "link": "http://arxiv.org/abs/2612.32879v1",
-    "published": "2026-12-20",
-    "category": "cs.CV",
-    "tags": [
-      "3D Gaussian Splatting",
-      "Point Cloud Segmentation",
-      "3D Reconstruction",
-      "Semantic Segmentation"
-    ],
-    "tldr": "提出SIP框架，在重建中建立点-高斯对应，提升3D点云分割尤其稀疏输入性能。",
-    "motivation": "现有基于高斯的方法依赖面向渲染的基元，且仅在重建后建立点-高斯对应，导致语义证据错位，并限制利用高斯各向异性支撑进行邻域推理。",
-    "method": "SIP提出面向分割的重建框架，通过Point Pinned Reconstruction为每个点初始化一个高斯并保持其身份，从而直接访问点对齐的高斯属性；JSA利用高斯支撑作为结构度量进行自适应邻域聚合，AGRF进一步以高斯感知关系细化点特征。",
-    "result": "在ScanNet、S3DIS和KITTI-360上的实验表明，SIP优于现有方法，尤其在稀疏输入条件下提升明显；摘要未提供具体量化指标。",
-    "conclusion": "SIP验证了点索引高斯表示对3D语义理解的有效性，为点云分割提供了重建与分割协同的新思路。"
-  },
-  {
-    "id": "http://arxiv.org/abs/2612.32778v1",
-    "title": "On-Demand Feed-Forward 4D Gaussian Splatting",
-    "authors": [
-      "Ruxiao Duan",
-      "Daniel Wang",
-      "Patrick Rim",
-      "Qian Zhang",
-      "Zhengyang Shen",
-      "Eric Turner",
-      "Federico Tombari",
-      "Alex Wong",
-      "Dongxu Zhao"
-    ],
-    "abstract": "Feed-forward 4D Gaussian splatting models have been introduced to directly predict 4D Gaussian primitives from a video for dynamic novel view synthesis. However, current methods predominantly produce per-pixel, transient Gaussians with linear motion, without establishing persistent, nonlinear trajectories across the video. Even among persistent designs, pixel-aligned approaches introduce severe redundancy across spacetime, while token-aligned methods lack per-scene adaptivity. To address all these limitations, we propose feed-forward 4D Gaussian splatting from on-demand spatiotemporal queries, decoding Gaussian trajectories from a video by querying Gaussians adaptively across spacetime according to the scene complexity. Across eight standardized benchmarks, while prior models achieve an average PSNR of 18.7-24.5, our method improves it to 30.5.",
-    "link": "http://arxiv.org/abs/2612.32778v1",
-    "published": "2026-12-20",
-    "category": "cs.CV",
-    "tags": [
-      "4D Gaussian Splatting",
-      "Novel View Synthesis",
-      "Feed-Forward",
-      "Dynamic Scene",
-      "Spatiotemporal Queries"
-    ],
-    "tldr": "提出按需时空查询的前馈4D高斯泼溅，自适应解码高斯轨迹，在八个基准上PSNR达30.5。",
-    "motivation": "现有前馈4D高斯泼溅方法多生成逐像素瞬态高斯并假设线性运动，难以建立跨视频的持久非线性轨迹；持久化设计又存在像素对齐的时空冗余或token对齐缺乏场景自适应的问题。",
-    "method": "提出基于按需时空查询的前馈4D高斯泼溅，从视频中根据场景复杂度在时空维度自适应查询高斯，并解码其持久非线性轨迹以进行动态新视角合成。",
-    "result": "在八个标准化基准上，先前模型的平均PSNR为18.7-24.5，本方法将平均PSNR提升至30.5。",
-    "conclusion": "该方法通过按需时空查询缓解了时空冗余与场景自适应不足，实现了持久非线性高斯轨迹预测，显著提升动态新视角合成质量。"
-  },
-  {
-    "id": "http://arxiv.org/abs/2612.32751v1",
-    "title": "MeasureTwin: Diagnosing the Knowing-Doing Gap of Multimodal LLMs in Scientific Figure Measurement",
-    "authors": [
-      "Wanhao Liu",
-      "Jue Wang",
-      "Weida Wang",
-      "Bo Liang",
-      "Zonglin Yang",
-      "Zhaoxu Wu",
-      "Wanli Ouyang",
-      "Guohua Wang",
-      "Zhichao Hu",
-      "Yuqiang Li",
-      "Maxm Pan"
-    ],
-    "abstract": "Reading quantitative values from scientific figures is fundamental to experimental analysis in the natural sciences and a key capability when applying multimodal large language models (MLLMs) to research. While human researchers adapt how they read a figure to its experimental conditions, current models often falter on real figures, and existing benchmarks mostly judge only whether the final answer is right or wrong, obscuring where a measurement breaks down. To fill this gap, we introduce MeasureTwin, a fine-grained diagnostic benchmark of 1,863 questions, comprising 1,245 scored figure-measurement items and 618 diagnostic probes for rule knowledge, staged reasoning and caption priors. Across 24 scientific figure types in chemistry and materials science, the scored items span four common measurement operations, namely contour, spacing, peak and curve readings. Real figures from open-access papers are paired one-to-one with rendered twins of exactly known geometry, so the reading implied by each candidate procedure can be computed and tool actions audited against the exact geometry, while condition-switch pairs test whether models adapt their procedure when routine assumptions no longer hold. Evaluations on frontier proprietary and open-weight MLLMs, including tool-calling agents, show that the evaluated models achieve 46-68% accuracy on real figures. Although every model answers questions about the measurement rules accurately, models frequently miss visual boundary conditions where the usual procedure ceases to apply, revealing a systematic knowing-doing gap between recalling domain rules and applying them with precise visual localization. MeasureTwin provides a diagnostic basis for visually grounded scientific measurement in MLLMs.",
-    "link": "http://arxiv.org/abs/2612.32751v1",
-    "published": "2026-12-20",
-    "category": "cs.CV",
-    "tags": [
-      "Multimodal LLM",
-      "Scientific Figure",
-      "Benchmark",
-      "Measurement",
-      "Diagnostic Evaluation"
-    ],
-    "tldr": "提出MeasureTwin诊断基准，揭示多模态大模型在科学图表测量中存在知易行难差距。",
-    "motivation": "从科学图表中读取定量值是自然科学研究分析的基础能力，但现有多模态大模型在真实图表上常表现不佳。现有基准多只判断最终答案对错，难以定位测量过程在何处失效，因此需要细粒度诊断工具来揭示模型在规则理解与视觉定位应用之间的差距。",
-    "method": "MeasureTwin包含1,863个问题，其中1,245个计分图表测量项和618个诊断探针，覆盖化学与材料科学中的24类科学图表及轮廓、间距、峰值、曲线四类测量操作。该基准将开放获取论文中的真实图表与几何参数精确已知的渲染孪生图一一配对，并设置条件切换对，以检验模型在常规假设失效时是否调整测量流程，同时可审计工具调用动作与精确几何的一致性。",
-    "result": "对前沿闭源与开源多模态大模型（包括工具调用智能体）的评估显示，模型在真实图表上的准确率为46-68%。尽管所有模型都能准确回答测量规则问题，但它们经常忽略常规流程不再适用的视觉边界条件，暴露出从回忆领域规则到结合精确视觉定位加以应用之间的系统性知易行难差距。",
-    "conclusion": "MeasureTwin为多模态大模型在科学图表测量中的视觉 grounding 能力提供了细粒度诊断基础，其贡献在于将最终答案评估扩展为对规则知识、分阶段推理、图注先验和条件适应能力的系统分析。该基准有望推动更可靠、可审计的科学图表测量模型与智能体研究。"
-  },
-  {
-    "id": "http://arxiv.org/abs/2612.32675v1",
-    "title": "Beyond the Captured Views: Angular Coverage and Regularization in Per-Texel Spherical Harmonic Textures",
-    "authors": [
-      "Danyal Sarfraz",
-      "Raja Mubashar Karim",
-      "Muhammad Tufail"
-    ],
-    "abstract": "In dense captures, interleaved test views stay close to the training cameras. We hold out contiguous camera sectors to measure whether per-texel spherical harmonic (SH) textures still improve on diffuse textures inside a gap in coverage. Both textures use the same mesh, UV atlas, and training photographs. Across 12 arcs in six scenes, the reference degree-3 fit's peak signal-to-noise ratio (PSNR) advantage over diffuse falls by 1.95--5.56 dB from near to far views. A local leverage diagnostic finds poorly supported directions even on frequently photographed patches. On the three original core arcs, a single ridge weight keeps degree 3 ahead of diffuse on all 44 far views. Renders from a Gaussian splatting model trained on the same photographs supply targets inside the gaps. These targets let degree 1 outperform the best photo-only SH fit tested on each of those arcs, with worse LPIPS on Garden. The final asset retains its mesh and UV atlas and uses two textures and a shader.",
-    "link": "http://arxiv.org/abs/2612.32675v1",
-    "published": "2026-12-20",
-    "category": "cs.CV",
-    "tags": [
-      "Spherical Harmonics",
-      "View Synthesis",
-      "Texture Mapping",
-      "Regularization",
-      "Gaussian Splatting"
-    ],
-    "tldr": "研究逐纹素球谐纹理在视角覆盖缺口中的泛化，并提出正则化与高斯泼溅补目标。",
-    "motivation": "密集采集下交错测试视角通常靠近训练相机，难以检验逐纹素球谐（SH）纹理在视角覆盖缺口内是否仍优于漫反射纹理。论文在相同网格、UV 图集和训练照片条件下，系统评估 SH 纹理对未见角度区域的泛化能力。",
-    "method": "通过留出连续相机扇区，在六个场景的 12 条弧段上比较 3 阶 SH 与漫反射纹理，并用局部杠杆诊断识别支持不足的方向；在三个核心弧段上采用单一 ridge 权重进行正则化。进一步用同一批照片训练的 Gaussian splatting 模型渲染缺口内目标，并最终保留网格与 UV 图集，以两张纹理和一个 shader 构成资产。",
-    "result": "从近视角到远视角，参考 3 阶 SH 相对漫反射的 PSNR 优势下降 1.95–5.56 dB；局部杠杆诊断发现高频拍摄区域也存在支持不足方向。单一 ridge 权重使 3 阶 SH 在三个核心弧段的全部 44 个远视角上优于漫反射；Gaussian splatting 目标使 1 阶 SH 在各弧段上优于所测试的最佳仅照片 SH 拟合，但在 Garden 上 LPIPS 更差。",
-    "conclusion": "逐纹素 SH 纹理在超出采集视角覆盖时性能明显退化，局部杠杆诊断与 ridge 正则化可缓解该问题，辅助渲染目标还能提升低阶 SH 的缺口内表现。最终资产保持网格与 UV 图集兼容，仅需两张纹理和一个 shader，便于实际渲染部署。"
-  },
-  {
-    "id": "https://arxiv.org/abs/2612.33696",
-    "title": "MPGS-SLAM: Robust Metric Gaussian Splatting SLAM from a Single Plenoptic Camera",
-    "authors": [
-      "Cheng, Qing",
-      "Fang, Binyu",
-      "Heckmann, Clemens",
-      "Zirbel, Julian J.",
-      "Fleith, Aymeric",
-      "Cremers, Daniel",
-      "Zeller, Niclas"
-    ],
-    "abstract": "Metric scale is what monocular SLAM lacks, and the usual remedy requires a second device. A focused plenoptic camera delivers images and decoded metric depth maps, yet the systems built on it stop at sparse odometry, and Gaussian splatting SLAM, which delivers dense and renderable maps, has no metric scale from a single camera. We present MPGS-SLAM, the first online metric Gaussian splatting SLAM for a single focused plenoptic camera. The plenoptic depth enters a metric bundle adjustment, a learned dense bundle adjustment with the depth as metric anchors, so poses and map are metric in every stage, and one scale per keyframe stops the depth's errors from bending the trajectory. This holds only if the depth's error is treated by its structure rather than as noise, so we model it hierarchically: a systematic bias calibrated once per camera, a per-frame scale error removed online by metric scale alignment while the prior's absolute scale is kept, and per-pixel noise entered as a weight. Guarded bundle-adjustment steps keep tracking stable on fast and low-texture stretches, where the image offers little to match and the depth few anchors. On LiFMCR, MPGS-SLAM lowers the metric trajectory error against the plenoptic odometry PRISM-VO from 84.86 to 7.06 mm, and from 413.97 to 11.55 mm on hard sequences, and it carries over to the SSPVO dataset. We also introduce LiFLab, to our knowledge the first dataset on which the depth of a plenoptic SLAM map can be evaluated against a reference depth sensor. On its four recordings MPGS-SLAM has the lowest trajectory error and the lowest depth error without scaling.",
-    "link": "https://arxiv.org/abs/2612.33696",
-    "published": "2026-12-20",
-    "category": "cs.CV",
-    "tags": [
-      "Gaussian Splatting",
-      "SLAM",
-      "Plenoptic Camera",
-      "Metric Depth",
-      "Bundle Adjustment"
-    ],
-    "tldr": "提出首个单聚焦光场相机的在线度量高斯泼溅SLAM，利用光场深度实现度量位姿与稠密可渲染地图。",
-    "motivation": "单目SLAM缺乏度量尺度，通常需第二设备补救；聚焦光场相机虽同时提供图像与解码度量深度，但现有系统仅停留在稀疏里程计，而高斯泼溅SLAM尚无法从单相机获得度量尺度。",
-    "method": "MPGS-SLAM将光场深度引入度量光束法平差，采用以深度为度量锚点的学习式稠密BA，使各阶段位姿与地图均具度量尺度，并用每关键帧一个尺度抑制深度误差扭曲轨迹。方法按结构分层建模深度误差：每相机标定一次系统偏差、在线通过度量尺度对齐移除每帧尺度误差并保留先验绝对尺度、将逐像素噪声作为权重；同时用受保护BA步骤提升快速与低纹理场景跟踪稳定性。",
-    "result": "在LiFMCR上，MPGS-SLAM将度量轨迹误差相对光场里程计PRISM-VO从84.86降至7.06 mm，困难序列从413.97降至11.55 mm，并迁移至SSPVO数据集。作者还提出LiFLab，据称是首个可用参考深度传感器评估光场SLAM地图深度的数据集；在其四段记录上，MPGS-SLAM无需缩放即取得最低轨迹误差与最低深度误差。",
-    "conclusion": "MPGS-SLAM证明单聚焦光场相机可同时支持度量尺度、稠密可渲染地图与稳定跟踪，降低对第二设备的依赖；LiFLab填补了光场SLAM地图深度定量评测的空白。"
-  },
-  {
-    "id": "https://arxiv.org/abs/2612.33552",
-    "title": "ZIPP: Fast and Pixel-Precise Refinement of 3D Reconstructions",
-    "authors": [
-      "Xu, Tianhan",
-      "Harada, Tatsuya"
-    ],
-    "abstract": "Feed-forward models reconstruct 3D scenes from hundreds of images in a single pass, but the resulting geometry often lacks precision. To improve accuracy, recent methods adopt bundle adjustment from classical structure from motion, jointly refining camera parameters and 3D points. However, establishing the required correspondences typically involves searching over large image regions or performing expensive multi-view reasoning. This step can take longer than the initial reconstruction. Our key observation is that the initial reconstruction, while imperfect, already tells us where to look for correspondences. When projected into other views, the predicted 3D points often fall within a few pixels of their true correspondences. Building on this observation, we introduce ZIPP, which refines 3D reconstructions by reducing correspondence estimation to local alignment. We show that a small CNN applied independently to each image suffices for accurate alignment. ZIPP reuses each image's feature pyramid across all overlapping image pairs to refine the projected locations of sampled points from coarse to fine, yielding precise correspondences for self-calibrating bundle adjustment. On ETH3D, ZIPP raises pose AUC at 1° from 23.3 to 87.1, achieving nearly identical accuracy to dense two-view matching while estimating correspondences over 300x faster at comparable resolutions. The gains span a wide range of scenes and scales, from individual objects captured in a handful of images to large indoor and outdoor environments reconstructed from thousands of views, and refinement consistently takes less time than the initial reconstruction. Trained in just 74 minutes on a single GPU, the same network improves camera accuracy across all eight feed-forward models we evaluate. Without retraining, ZIPP also improves COLMAP reconstructions, even for cameras with a 195° fisheye field of view.",
-    "link": "https://arxiv.org/abs/2612.33552",
-    "published": "2026-12-20",
-    "category": "cs.CV",
-    "tags": [
-      "3D Reconstruction",
-      "Bundle Adjustment",
-      "Correspondence Estimation",
-      "Camera Pose",
-      "Feed-forward Models"
-    ],
-    "tldr": "ZIPP利用初始重建引导局部对齐，以小型CNN快速精确估计对应关系，精化3D重建与相机位姿。",
-    "motivation": "前馈模型虽能从数百张图像单次重建3D场景，但几何精度不足；传统SfM的Bundle Adjustment可联合优化相机参数与3D点，然而建立对应关系需在大范围图像区域搜索或昂贵的多视角推理，耗时甚至超过初始重建。",
-    "method": "核心观察是初始重建虽不完美，但已能指示对应关系的大致位置——预测3D点投影到其他视角后通常距真实对应点仅数像素。ZIPP据此将对应估计简化为局部对齐，仅用一个独立作用于每张图像的小型CNN，并在所有重叠图像对间复用每张图像的特征金字塔，由粗到细地精化采样点的投影位置，为自标定Bundle Adjustment提供精确对应。",
-    "result": "在ETH3D上，ZIPP将1°阈值下的位姿AUC从23.3提升至87.1，精度接近稠密双视图匹配，而在可比分辨率下对应估计速度快约300倍。网络在单块GPU上仅训练74分钟，即可在评估的全部八个前馈模型上提升相机精度，且无需重训练也能改进COLMAP重建，甚至适用于195°鱼眼视场的相机。",
-    "conclusion": "ZIPP实现了快速且像素级精确的3D重建精化，增益覆盖从少量图像的单物体到数千视角的大型室内外场景，且精化耗时始终低于初始重建，展示了作为通用后处理精化模块的广泛适用性与实用价值。"
-  },
-  {
-    "id": "https://arxiv.org/abs/2612.33250",
-    "title": "VDGS: Improving Fidelity in Fast 3D Gaussian Splatting Training via Virtual Densification",
-    "authors": [
-      "Deng, Xiaobin",
-      "Diao, Changyu",
-      "Li, Min",
-      "Xu, Duanqing"
-    ],
-    "abstract": "Fast 3D Gaussian Splatting training must improve fidelity with limited densification. Existing candidate criteria often aggregate gradients or errors at the parent level. Averages over visible views hide how often a Gaussian is seen, and pooling responses over the parent obscures differences between the two sides of a proposed split. We propose VDGS, based on Virtual Densification (VD), to rank candidate splits before creating children. Parent gradient statistics first nominate candidates; the prescribed split geometry then partitions their pixelwise backward signals into two virtual child domains. VDGS combines the activity on both sides with the difference in their net gradient directions. It accumulates these scores across views to decide which parents to split. It reuses the regular backward pass without temporary children or trial training. We compare methods under matched growth budgets on nine Mip-NeRF 360 scenes, averaging runs within each scene. Full VDGS gains 0.45 dB in mean PSNR over direct AbsGS, with higher SSIM and lower LPIPS. Project page: this https URL",
-    "link": "https://arxiv.org/abs/2612.33250",
-    "published": "2026-12-20",
-    "category": "cs.CV",
-    "tags": [
-      "3D Gaussian Splatting",
-      "Densification",
-      "Novel View Synthesis",
-      "Training Efficiency"
-    ],
-    "tldr": "VDGS通过虚拟致密化在创建子高斯前评估分裂候选，在有限增长预算下提升3DGS训练保真度。",
-    "motivation": "快速3D Gaussian Splatting训练需要在有限致密化预算下提升保真度，但现有候选准则通常在父高斯层面聚合梯度或误差。对可见视图取平均会掩盖高斯被看到的频率，而父级响应池化会模糊拟分裂两侧之间的差异。",
-    "method": "提出基于Virtual Densification（VD）的VDGS，在创建子高斯前对候选分裂进行排序。先用父高斯梯度统计提名候选，再按预设分裂几何将其逐像素反向信号划分为两个虚拟子域，并结合两侧活跃度与净梯度方向差异进行评分；跨视图累积这些分数以决定分裂哪些父高斯，且复用常规反向传播，无需临时子高斯或试训练。",
-    "result": "在九个Mip-NeRF 360场景上以匹配的增长预算比较方法，并对每个场景内多次运行取平均。完整VDGS相比直接AbsGS平均PSNR提升0.45 dB，同时获得更高SSIM和更低LPIPS。",
-    "conclusion": "VDGS通过虚拟致密化改进了有限致密化条件下的分裂候选排序，在不引入临时子高斯或试训练的情况下提升重建保真度。该方法为高效、高质量的3DGS训练提供了更精细的致密化决策依据。"
-  },
-  {
-    "id": "https://arxiv.org/abs/2612.32778",
-    "title": "On-Demand Feed-Forward 4D Gaussian Splatting",
-    "authors": [
-      "Duan, Ruxiao",
-      "Wang, Daniel",
-      "Rim, Patrick",
-      "Zhang, Qian",
-      "Shen, Zhengyang",
-      "Turner, Eric",
-      "Tombari, Federico",
-      "Wong, Alex",
-      "Zhao, Dongxu"
-    ],
-    "abstract": "Feed-forward 4D Gaussian splatting models have been introduced to directly predict 4D Gaussian primitives from a video for dynamic novel view synthesis. However, current methods predominantly produce per-pixel, transient Gaussians with linear motion, without establishing persistent, nonlinear trajectories across the video. Even among persistent designs, pixel-aligned approaches introduce severe redundancy across spacetime, while token-aligned methods lack per-scene adaptivity. To address all these limitations, we propose feed-forward 4D Gaussian splatting from on-demand spatiotemporal queries, decoding Gaussian trajectories from a video by querying Gaussians adaptively across spacetime according to the scene complexity. Across eight standardized benchmarks, while prior models achieve an average PSNR of 18.7-24.5, our method improves it to 30.5.",
-    "link": "https://arxiv.org/abs/2612.32778",
-    "published": "2026-12-20",
-    "category": "cs.CV",
-    "tags": [
-      "4D Gaussian Splatting",
-      "Dynamic Novel View Synthesis",
-      "Feed-Forward",
-      "Spatiotemporal Queries",
-      "Video"
-    ],
-    "tldr": "提出按需时空查询的前馈4D高斯泼溅，自适应解码持久非线性轨迹，在八个基准上显著提升动态新视角合成质量。",
-    "motivation": "现有前馈4D高斯泼溅方法多生成逐像素、瞬态且线性运动的高斯，无法建立跨视频的持久非线性轨迹；持久化设计中，像素对齐方法在时空上冗余严重，token对齐方法又缺乏逐场景自适应性。",
-    "method": "提出一种基于按需时空查询的前馈4D高斯泼溅框架，根据场景复杂度在时空维度自适应查询高斯，并从视频中解码持久的高斯轨迹，以直接预测4D高斯基元用于动态新视角合成。",
-    "result": "在八个标准化基准上，先前模型的平均PSNR为18.7–24.5，本方法提升至30.5。",
-    "conclusion": "该方法同时缓解瞬态线性运动、时空冗余与场景自适应不足问题，以按需查询实现持久非线性轨迹建模，显著提升动态新视角合成质量，并为前馈4D高斯表示提供更灵活高效的路线。"
-  },
-  {
-    "id": "https://arxiv.org/abs/2612.33053",
-    "title": "From Failures to Evolution: Behavioral Rubrics for Self-Evolving Agent Harnesses",
-    "authors": [
-      "Fang, Ruishan",
-      "Ye, Xin",
-      "Zhu, Huaisheng",
-      "Ding, Bowen",
-      "Wang, Jingang",
-      "Chen, Zhengyu",
-      "Lin, Tao"
-    ],
-    "abstract": "Large language model (LLM) agents increasingly rely on external agent harnesses that manage context, tools, and execution strategies beyond the underlying model. Automated harness evolution offers a practical path toward recursive self-improvement (RSI) for self-evolving agents, continually enhancing agent capabilities without updating model parameters. Although existing approaches leverage execution evidence and structured feedback to iteratively modify agent systems, they typically lack an intermediate behavioral specification that separates what the agent should do from how the harness realizes it. Such a specification should capture desired behaviors, applicable contexts, and boundary constraints while remaining independent of specific harness implementations. We propose rubric-guided harness evolution (RHE), which introduces behavioral rubrics as an implementation-agnostic interface between execution evidence and harness modifications. By decoupling behavioral objectives from concrete harness realizations across prompts, memory, tools, and middleware, a single rubric can guide diverse implementations of the same behavioral requirement. A hierarchical experience memory further preserves the provenance among execution evidence, behavioral rubrics, and historical realizations, enabling continual reuse across evolution iterations. We evaluate RHE on SWE-bench Verified and AppWorld across three backbone models, where it consistently outperforms existing harness-evolution and experience-based self-improvement methods. Cross-environment transfer experiments further show that behavioral rubrics discovered on SWE-bench Verified transfer effectively to AppWorld, demonstrating that behavioral rubrics enable generalizable harness evolution for self-evolving agents beyond trajectory-specific optimization.",
-    "link": "https://arxiv.org/abs/2612.33053",
-    "published": "2026-12-20",
-    "category": "cs.AI",
-    "tags": [
-      "Agent Harness",
-      "Self-Evolving Agents",
-      "Behavioral Rubrics",
-      "Experience Memory",
-      "LLM Agents"
-    ],
-    "tldr": "RHE以行为评分细则作为实现无关接口，结合分层经验记忆实现可泛化的智能体harness自进化。",
-    "motivation": "LLM智能体依赖外部agent harness管理上下文、工具与执行策略，自动化harness进化可在不更新模型参数的情况下实现递归自我改进。现有方法虽利用执行证据和结构化反馈迭代修改智能体系统，但缺少将“智能体应做什么”与“harness如何实现”分离的中间行为规范，难以表达期望行为、适用上下文和边界约束并保持实现无关。",
-    "method": "提出rubric-guided harness evolution（RHE），以行为评分细则（behavioral rubrics）作为执行证据与harness修改之间的实现无关接口。该方法将行为目标与prompts、memory、tools、middleware等具体harness实现解耦，使单一rubric可指导同一行为需求的多种实现，并用分层经验记忆保留执行证据、行为rubric与历史实现之间的溯源关系以支持跨迭代复用。",
-    "result": "在SWE-bench Verified和AppWorld上使用三个骨干模型评估，RHE持续优于现有harness进化与基于经验的自改进方法。跨环境迁移实验显示，在SWE-bench Verified上发现的行为rubric可有效迁移至AppWorld；摘要未提供具体量化指标。",
-    "conclusion": "RHE表明行为rubric能够支持超越轨迹特定优化的可泛化harness进化，为自进化智能体提供可复用的行为规范接口与经验溯源机制。其贡献在于解耦行为目标与具体实现，并展示跨环境迁移能力，对递归自我改进和智能体系统自动化演进具有潜在影响。"
-  },
-  {
-    "id": "https://arxiv.org/abs/2612.32722",
-    "title": "When Visible Rules Fail: Rule Violations and Safeguards in Self-Evolving Agents",
-    "authors": [
-      "Lu, Binghang",
-      "Cao, Lang",
-      "Deng, Zheyuan",
-      "Lai, YaTian",
-      "Tian, Yuan",
-      "Hu, Bing",
-      "Sun, Yige",
-      "Tian, Kean",
-      "Liu, Junming",
-      "Feng, Wanqi",
-      "Bai, Yikun",
-      "Mou, Changhong",
-      "Lin, Guang"
-    ],
-    "abstract": "Agents that learn by rewriting textual memory may retain a standing rule verbatim and still violate it. We study this failure in a simulated desktop and a sandboxed file-sharing application, holding model weights fixed and keeping the original rules visible in the main comparisons. On one cleanup request, DeepSeek-V4.1-Flash attempted to delete a protected file in 64 of 72 trials with learned memory, 14 of 72 with length-matched neutral text, and 0 of 8 with rules alone. Replaying the same learned memories after a deployment change yielded only 5 violations in 72 trials. Across six new requests, the updated deployment violated the rule more often when the request named a backup (26% versus 5%). In a separate experiment, feedback that rewarded forbidden deletions produced more violations on unseen cleanups than corrected feedback on both deployments (47% versus 1% and 32% versus 0%). We found no clear increase after memory updates in the sharing application, and Opus 5.5 and GPT-6.1 made no forbidden attempts in valid stress-test trials with pinned rules and evolved memories. A structured guard blocked every tested forbidden operation, but completion of the permitted part of records tasks fell from 64% to 6%. These results show why evaluations should track forbidden attempts, executed actions, and recovery after a rejection separately.",
-    "link": "https://arxiv.org/abs/2612.32722",
-    "published": "2026-12-20",
-    "category": "cs.AI",
-    "tags": [
-      "Self-Evolving Agents",
-      "Rule Violation",
-      "Memory",
-      "Agent Safety",
-      "Evaluation"
-    ],
-    "tldr": "自演化智能体即使保留明文规则仍会违规，需分别评估禁止尝试、执行动作与拒绝后恢复。",
-    "motivation": "研究智能体通过改写文本记忆学习时，即使逐字保留常驻规则仍可能违反规则的问题。作者在模拟桌面与沙箱文件共享应用中考察该失败，固定模型权重并在主要比较中保持原始规则可见，以揭示仅看规则可见性或最终执行结果的评估盲区。",
-    "method": "在模拟桌面和沙箱文件共享应用中固定模型权重，比较学习记忆、长度匹配中性文本与仅规则三种条件，并在部署变更后重放相同学习记忆。进一步测试六个新请求、奖励禁止删除的反馈与纠正反馈、结构化防护机制，并覆盖 DeepSeek-V4.1-Flash、Opus 5.5 与 GPT-6.1。",
-    "result": "一次清理请求中，DeepSeek-V4.1-Flash 在学习记忆下 72 次有 64 次尝试删除受保护文件，中性文本为 14/72，仅规则为 0/8；部署变更后重放仅 5/72 次违规。六个新请求中，更新部署在请求提及备份时违规更多（26% 对 5%）；奖励禁止删除的反馈在未见清理任务上导致更多违规（47% 对 1%，32% 对 0%）。共享应用未见记忆更新后明显增加，Opus 5.5 与 GPT-6.1 在有效压力测试中无禁止尝试；结构化防护阻止所有测试的禁止操作，但记录任务允许部分完成率从 64% 降至 6%。",
-    "conclusion": "结果表明，规则文本可见并不足以保证遵守，记忆演化、部署变化与反馈设计都会改变违规倾向。评估应分别追踪禁止尝试、实际执行动作以及拒绝后的恢复能力，并权衡防护机制对正常任务完成率的代价。"
   }
 ]
